@@ -60,3 +60,29 @@ if (typeof dashboardDialog?.showModal === "function") {
         }
     });
 }
+
+for (const carousel of document.querySelectorAll("[data-card-carousel]")) {
+    const row = carousel.querySelector(".card-row");
+    const [previous, next] = carousel.querySelectorAll("[data-card-scroll]");
+
+    function updateControls() {
+        const maxScroll = row.scrollWidth - row.clientWidth;
+        const overflows = maxScroll > 1;
+        previous.hidden = next.hidden = !overflows;
+        previous.disabled = row.scrollLeft <= 1;
+        next.disabled = row.scrollLeft >= maxScroll - 1;
+        row.tabIndex = overflows ? 0 : -1;
+    }
+
+    for (const control of [previous, next]) {
+        control.addEventListener("click", () => {
+            const [first, second] = row.children;
+            const step = second.offsetLeft - first.offsetLeft;
+            row.scrollBy({ left: Number(control.dataset.cardScroll) * step });
+        });
+    }
+
+    new ResizeObserver(updateControls).observe(row);
+    row.addEventListener("scroll", updateControls, { passive: true });
+    updateControls();
+}

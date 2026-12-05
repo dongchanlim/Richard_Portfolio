@@ -19,6 +19,40 @@ function renderImage(image) {
     return `<img src="${imageSource(image)}" alt="${escape(image.alt)}" width="${escape(image.width)}" height="${escape(image.height)}" loading="lazy">`;
 }
 
+function renderCourse({ title, provider, description, image, url }) {
+    const heading = url
+        ? `<a class="card-title-link" href="${escape(url)}">${escape(title)} <span class="arrow arrow-out" aria-hidden="true"></span></a>`
+        : escape(title);
+    return `<article class="content-card">
+    <div class="card-image">${renderImage(image)}</div>
+    <div class="card-copy">
+        <p class="chip content-chip">${escape(provider)}</p>
+        <h4>${heading}</h4>
+        <p>${escape(description)}</p>
+    </div>
+</article>`;
+}
+
+function renderExperience({ period, company, role, location, description, details = [] }) {
+    const roleLine = location ? `${role} · ${location}` : role;
+    const highlights = details.length ? `
+        <details class="experience-details">
+            <summary aria-label="Role highlights at ${escape(company)}">Role highlights</summary>
+            <ul>
+${details.map((detail) => `                <li>${escape(detail)}</li>`).join("\n")}
+            </ul>
+        </details>` : "";
+
+    return `<li class="content-card experience-entry">
+    <p class="chip content-chip">${escape(period)}</p>
+    <div>
+        <h3>${escape(company)}</h3>
+        <p class="role">${escape(roleLine)}</p>
+        <p>${escape(description)}</p>${highlights}
+    </div>
+</li>`;
+}
+
 const renderers = {
     cases: ({ title, tool, description, image }) => `<article class="content-card dashboard-card">
     <a class="dashboard-link" href="${imageSource(image)}" data-dashboard>
@@ -31,28 +65,14 @@ const renderers = {
     </a>
 </article>`,
     highlights: ({ value, label }) => `<div><dt>${escape(value)}</dt><dd>${escape(label)}</dd></div>`,
-    experience: ({ period, company, role, description }) => `<li class="content-card experience-entry">
-    <p class="chip content-chip">${escape(period)}</p>
-    <div>
-        <h3>${escape(company)}</h3>
-        <p class="role">${escape(role)}</p>
-        <p>${escape(description)}</p>
-    </div>
-</li>`,
+    experience: renderExperience,
     tools: ({ group, items }) => `<article class="content-card card-copy tool-group">
     <h3>${escape(group)}</h3>
     <ul class="chip-list" role="list">
 ${items.map((item) => `        <li class="chip content-chip">${escape(item)}</li>`).join("\n")}
     </ul>
 </article>`,
-    courses: ({ title, provider, description, image }) => `<article class="content-card">
-    <div class="card-image">${renderImage(image)}</div>
-    <div class="card-copy">
-        <p class="chip content-chip">${escape(provider)}</p>
-        <h4>${escape(title)}</h4>
-        <p>${escape(description)}</p>
-    </div>
-</article>`,
+    courses: renderCourse,
     awards: ({ title, placement, description }) => `<article class="content-card card-copy">
     <p class="chip content-chip">${escape(placement)}</p>
     <h4>${escape(title)}</h4>

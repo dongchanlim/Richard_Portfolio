@@ -7,12 +7,14 @@ Start at `index.html` to browse Case, Experience, Tools, and Course / Awards.
 Edit [portfolio-content.json](portfolio-content.json). Add an object to the matching array using an existing entry as a model.
 
 - `cases` adds a dashboard card with an image preview. The featured funnel walkthrough lives in `index.html`.
-- `experience` adds a role. Use `highlights` to add a career metric.
+- `experience` adds a role. An optional `details` array adds expandable role highlights. Use `highlights` to add a career metric.
 - `tools` adds a tool group. Add an item to an existing group to show another tool.
-- `courses` adds a course or learning resource.
+- `courses` adds a course or learning resource. Set `url` to link its title.
 - `awards` adds a competition or award.
 
 For entries with images, give the repository-relative path, alt text, and original width and height. Add new image files to `img/`.
+
+The dashboard, course, and award rows show previous and next controls when their cards exceed the available width.
 
 Run the generator from the repository root after editing the data. Commit the updated content and `index.html` together.
 

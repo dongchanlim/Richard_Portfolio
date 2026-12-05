@@ -41,22 +41,39 @@
   ],
   "experience": [
     {
-      "period": "2025–2026",
+      "period": "Jul 2025 – Present",
       "company": "Hyundai Capital America",
-      "role": "Business Systems Engineer",
-      "description": "Consolidated financial calculations and validation controls in the back-office system."
+      "role": "Business Systems Engineering Manager",
+      "description": "Lead technical solution design, cross-functional delivery, and data governance for financial systems.",
+      "location": "Irvine, CA",
+      "details": [
+        "Led an 85-day Form 1098 initiative affecting approximately 500,000 customers. Aligned 20–30 stakeholders across six or more teams and six system layers to meet the filing deadline.",
+        "Led the Sales Tax Exchange Program, translating financial requirements into data architecture, batch workflows, and vendor integrations with PostgreSQL, AWS, .NET, and Control-M.",
+        "Oversaw data integrity, financial workflows, IT service management, and tax compliance for an accounting platform serving more than 3 million accounts."
+      ]
     },
     {
-      "period": "2024",
+      "period": "Jul–Dec 2024",
       "company": "Layton Construction",
       "role": "Data Analyst",
-      "description": "Built interactive Domo dashboards to track KPIs across 200+ construction projects."
+      "description": "Built an IoT-integrated Domo dashboard solution for more than 200 construction projects.",
+      "location": "Sandy, UT",
+      "details": [
+        "Combined operational data in Domo to give teams a clearer view of construction projects.",
+        "Established a process for investigating and resolving issues. Recurring issues fell 10%, and the team resolved more than 20 cases per month."
+      ]
     },
     {
-      "period": "2021–2023",
+      "period": "Aug 2021 – Apr 2023",
       "company": "Amazon Web Services",
-      "role": "Data / BI Engineer",
-      "description": "Designed Delta Lake models to streamline Excel-heavy workflows for finance teams."
+      "role": "Fintech Data / BI Engineer",
+      "description": "Built financial data pipelines and automated data validation for enterprise reporting.",
+      "location": "Seattle, WA",
+      "details": [
+        "Designed and delivered more than 20 cloud-native ETL pipelines that processed over 10 million financial and accounting records daily within a 30-minute SLA.",
+        "Automated general ledger data validation with the AWS SDK for Python (boto3), achieving a 95% success rate and $100,000 in annual cost savings.",
+        "Delivered a Delta Lakehouse migration for a Fortune 500 client to support B2B financial analytics and self-service reporting."
+      ]
     },
     {
       "period": "2021",
@@ -65,10 +82,16 @@
       "description": "Ran A/B tests using behavioral segments, improving engagement by 15%."
     },
     {
-      "period": "2020–2021",
+      "period": "Jul 2020 – May 2021",
       "company": "BYU–Pathway",
       "role": "Data Consultant",
-      "description": "Applied a predictive model to identify student success risks for 10,000+ online students."
+      "description": "Built executive dashboards and designed data architecture for online learning.",
+      "location": "Salt Lake City, UT",
+      "details": [
+        "Delivered four dashboards in Power BI and R Shiny that improved operational efficiency by 15%.",
+        "Partnered with education strategists to turn behavioral data into marketing and engagement actions.",
+        "Applied a predictive model to identify student success risks for more than 10,000 online students."
+      ]
     }
   ],
   "tools": [
@@ -81,6 +104,7 @@
     {
       "title": "Templates for data and AI",
       "provider": "Notion",
+      "url": "https://www.notion.com/ko/@datarichard",
       "description": "Reusable templates for AI prompts, content tracking, and productivity.",
       "image": {
         "src": "img/notion.png",
@@ -92,6 +116,7 @@
     {
       "title": "Build business dashboards",
       "provider": "Class 101",
+      "url": "https://class101.net/ko/products/61a50aa07543740015dee9e7",
       "description": "A course I created and taught on using T-SQL and Power BI to build dashboards.",
       "image": {
         "src": "img/class.jpg",
@@ -101,8 +126,9 @@
       }
     },
     {
-      "title": "Business analytics and AI",
+      "title": "Business Analytics and AI",
       "provider": "FastCampus",
+      "url": "https://fastcampus.co.kr/data_online_richard",
       "description": "An online course on applying data analysis and AI to business problems.",
       "image": {
         "src": "img/FastCampus.jpg",
