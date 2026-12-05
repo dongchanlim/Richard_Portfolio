@@ -1,1961 +1,667 @@
-/* ============================================================================
-   목차 (TABLE OF CONTENTS)
-   ============================================================================
-   1. 기본 스타일 (Base Styles)
-      - CSS 변수 정의
-      - 전역 리셋
-      - 본문 및 타이포그래피
-
-   2. 레이아웃 (Layout)
-      - 컨테이너 및 너비 관리
-      - 섹션 간격
-
-   3. 컴포넌트 (Components)
-      - 헤더 및 네비게이션
-      - 히어로 배너
-      - 인트로 섹션
-      - 대시보드 슬라이더
-      - 특성(Trait) 슬라이더
-      - 콘텐츠 섹션
-      - 카드 슬라이더 및 카드
-      - 모달
-      - 버튼
-      - 푸터
-
-   4. 유틸리티 (Utilities)
-      - 섹션 색상 및 효과
-      - 아이콘 스타일
-
-   5. 반응형 디자인 (Responsive Design)
-      - 대형 데스크톱 (max-width: 1024px)
-      - 태블릿 (max-width: 992px)
-      - 모바일 가로 (max-width: 768px)
-      - 모바일 세로 (max-width: 576px)
-      - 소형 모바일 (max-width: 480px)
-============================================================================ */
-
-
-/* ============================================================================
-   1. 기본 스타일 (BASE STYLES)
-============================================================================ */
-
-/* CSS 변수 정의 - 테마 색상 및 레이아웃 설정 */
 :root {
-    --layout-max-width: 1500px;
-    --netflix-red: #e50914;
-    --netflix-black: #141414;
-    --netflix-dark-gray: #181818;
-    --netflix-medium-gray: #2f2f2f;
-    --netflix-light-gray: #808080;
-    --netflix-white: #ffffff;
-    --netflix-orange: #f5751d;
-
-    /* 터치 친화적 최소 크기 (44px - Apple 권장) */
-    --touch-target-min: 44px;
-    --touch-spacing: 12px;
+    color-scheme: light dark;
+    --surface: #fafaf9;
+    --surface-card: #fff;
+    --surface-muted: #f8fafc;
+    --line: #d8e0e8;
+    --control-line: #64748b;
+    --heading: #0f172a;
+    --section-title: #1e293b;
+    --card-title: #1e293b;
+    --body-text: #334155;
+    --meta: #64748b;
+    --primary: #17324a;
+    --primary-hover: #102638;
+    --primary-ink: #17324a;
+    --primary-button-line: var(--primary);
+    --primary-line: #597085;
+    --on-primary: #fff;
+    --on-primary-body: #f8fafc;
+    --on-primary-meta: rgb(255 255 255 / 80%);
+    --accent: #a63820;
+    --accent-hover: #842713;
+    --on-accent: #fff;
+    --accent-on-primary: #ffb78b;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* 전역 리셋 - 모든 요소의 기본 스타일 초기화 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+@media (prefers-color-scheme: dark) {
+    :root {
+        --surface: #0f172a;
+        --surface-card: #1e293b;
+        --surface-muted: #162134;
+        --line: #34445a;
+        --control-line: #94a3b8;
+        --heading: #f8fafc;
+        --section-title: #f1f5f9;
+        --card-title: #e2e8f0;
+        --body-text: #cbd5e1;
+        --meta: #94a3b8;
+        --primary-ink: #f1f5f9;
+        --primary-button-line: var(--control-line);
+        --accent: #ffb78b;
+        --accent-hover: #ffd1ac;
+        --on-accent: #0f172a;
+    }
 }
 
-/* 본문 스타일 */
+.brand-surface {
+    --section-title: var(--on-primary);
+    --card-title: var(--on-primary);
+    --body-text: var(--on-primary-body);
+    --meta: var(--on-primary-meta);
+    --line: var(--primary-line);
+    --accent: var(--accent-on-primary);
+    --accent-hover: #ffd1ac;
+
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.25rem;
+}
+
 body {
-    background-color: var(--netflix-black);
-    color: var(--netflix-white);
-    overflow-x: hidden;
+    margin: 0;
+    background: var(--surface);
+    color: var(--heading);
+    font: 1rem/1.6 var(--sans);
 }
 
+body:has(dialog[open]) { overflow: hidden; }
 
-/* ============================================================================
-   2. 레이아웃 (LAYOUT)
-============================================================================ */
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+img, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; }
 
-/* 컨테이너 및 섹션 너비 관리 */
-.content-section,
-.hero-banner {
-    max-width: 1500px;
-    margin: 4rem auto;
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
 }
 
-.intro-section {
-    max-width: 1200px;
-    margin: 4rem auto;
+.wrap {
+    width: min(100% - 6rem, 76rem);
+    margin-inline: auto;
 }
 
-
-/* ============================================================================
-   3. 컴포넌트 (COMPONENTS)
-============================================================================ */
-
-/* --------------------------------------------------------------------------
-   헤더 및 네비게이션 - 고정 헤더 및 메뉴 스타일
--------------------------------------------------------------------------- */
-header {
+.skip-link {
     position: fixed;
+    z-index: 5;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.65rem 1rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+    position: sticky;
+    z-index: 3;
     top: 0;
-    width: 100%;
-    padding: 1rem 4%;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.site-nav {
+    min-height: 4.65rem;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
-    z-index: 100;
-    transition: background-color 0.5s ease;
-}
-
-/* 스크롤 시 헤더 배경 변경 */
-header.scrolled {
-    background-color: var(--netflix-black);
-}
-
-/* 로고 스타일 */
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--netflix-orange);
-    text-decoration: none;
-    transition: color 0.5s ease, text-shadow 0.5s ease;
-}
-
-/* 네비게이션 링크 컨테이너 */
-.nav-links {
-    display: flex;
-    list-style: none;
-}
-
-.nav-links li {
-    margin-left: 1.5rem;
-}
-
-/* 네비게이션 링크 스타일 */
-.nav-links a {
-    color: var(--netflix-light-gray);
-    text-decoration: none;
-    font-size: 1.2rem;
-    transition: color 0.5s ease, text-shadow 0.5s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--netflix-orange);
-}
-
-/* 햄버거 메뉴 버튼 (모바일용) */
-.menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: var(--touch-target-min);
-    height: var(--touch-target-min);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    z-index: 102;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background-color: var(--netflix-white);
-    margin: 3px 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-/* 햄버거 메뉴 활성화 시 X 모양 */
-.menu-toggle.active span:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-}
-
-.menu-toggle.active span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.active span:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-}
-
-/* 헤더 동적 색상 효과 - 섹션별 로고 색상 변경 */
-header.header-section-experience .logo,
-header.header-section-skills .logo,
-header.header-section-awards .logo,
-header.header-section-projects .logo {
-    color: var(--netflix-orange);
-    text-shadow: 0 0 15px rgba(245, 117, 29, 0.5);
-}
-
-/* 섹션별 활성 네비게이션 링크 색상 */
-header.header-section-experience .nav-links a.active {
-    color: #3498db;
-    text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
-}
-
-header.header-section-skills .nav-links a.active {
-    color: #2ecc71;
-    text-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
-}
-
-header.header-section-awards .nav-links a.active {
-    color: #e67e22;
-    text-shadow: 0 0 10px rgba(230, 126, 34, 0.3);
-}
-
-header.header-section-projects .nav-links a.active {
-    color: #9b59b6;
-    text-shadow: 0 0 10px rgba(155, 89, 182, 0.3);
-}
-
-
-/* --------------------------------------------------------------------------
-   히어로 배너 - 메인 배너 섹션
--------------------------------------------------------------------------- */
-.hero-banner {
-    min-height: 25vh;
-    background: linear-gradient(to top, var(--netflix-black) 0%, rgba(20, 20, 20, 0.8) 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0;
-}
-
-/* 히어로 컨테이너 - 좌우 분할 레이아웃 */
-.hero-container {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-
-/* 히어로 좌측 - 텍스트 영역 */
-.hero-left {
-    width: 60%;
-    padding: 0 4%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-/* 히어로 우측 - 이미지 영역 */
-.hero-right {
-    width: 40%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 2%;
-    min-height: 500px;
-}
-
-/* 히어로 콘텐츠 래퍼 */
-.hero-content {
-    max-width: 650px;
-    margin-top: 5vh;
-}
-
-/* 히어로 타이틀 */
-.hero-title {
-    color: var(--netflix-orange);
-    font-size: 3.5rem;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-}
-
-/* 히어로 서브헤딩 컨테이너 */
-.hero-subheading {
-    margin-bottom: 1.5rem;
-}
-
-/* 히어로 서브타이틀 */
-.hero-subtitle {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--netflix-light-gray);
-}
-
-/* 직업 배지 컨테이너 */
-.profession-badges {
-    display: flex;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-}
-
-/* 직업 배지 스타일 */
-.profession-badges .badge {
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 0.5rem 1rem;
-    background-color: var(--netflix-orange);
-    color: var(--netflix-white);
-    border-radius: 20px;
-    display: inline-block;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.profession-badges .badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(245, 117, 29, 0.4);
-}
-
-/* 히어로 버튼 컨테이너 */
-.hero-buttons {
-    margin: 1rem auto;
     gap: 1rem;
 }
 
+.site-nav a { text-decoration: none; }
 
-/* --------------------------------------------------------------------------
-   인트로 섹션 - 자기소개 영역
--------------------------------------------------------------------------- */
-.intro-section {
-    padding: 2rem;
-    text-align: center;
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 750;
+    white-space: nowrap;
 }
 
-/* 프로필 이미지 스타일 */
-.profile-picture {
+.monogram {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: 0.45rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3.2vw, 3rem);
+    color: var(--body-text);
+    font-size: 0.91rem;
+    font-weight: 600;
+}
+
+.nav-links a:hover, .nav-contact:hover { color: var(--accent); }
+
+.nav-contact {
+    padding: 0.48rem 0.83rem;
+    border: 1px solid var(--control-line);
+    border-radius: 0.4rem;
+    color: var(--primary-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-contact span { margin-left: 0.35rem; }
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3.25rem, 4.8vw, 5.25rem);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.label {
+    color: var(--meta);
+    font-size: 0.875rem;
+}
+
+.eyebrow span {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+h1 {
+    color: var(--heading);
+    font-size: clamp(2.25rem, 4.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+h2 {
+    color: var(--section-title);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+}
+
+h3, h4, .dialog-bar h2 {
+    color: var(--card-title);
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+}
+
+.hero h1 { margin-top: 1.1rem; }
+
+.hero h1 em {
+    display: block;
+    color: var(--accent);
+}
+
+.hero-summary {
+    max-width: 31rem;
+    margin-top: 1.65rem;
+    color: var(--body-text);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.95rem 1.45rem;
+    margin-top: 1.7rem;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 3.15rem;
+    justify-content: center;
+    align-items: center;
+    gap: 1.3rem;
+    padding: 0.7rem 1.08rem;
+    border: 1px solid transparent;
+    border-radius: 0.42rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.arrow {
+    position: relative;
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    flex: 0 0 auto;
+    margin-left: 0.16em;
+    vertical-align: -0.06em;
+}
+
+.arrow::before,
+.arrow::after {
+    position: absolute;
+    content: "";
+}
+
+.arrow::before {
+    top: 50%;
+    left: 0.04em;
+    width: 0.68em;
+    border-top: 1.5px solid currentColor;
+    transform: translateY(-50%);
+}
+
+.arrow::after {
+    top: 50%;
+    right: 0.13em;
+    width: 0.4em;
+    height: 0.4em;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.arrow-out { transform: rotate(-45deg); }
+.arrow-forward { transform: rotate(45deg); }
+.arrow-down { transform: rotate(90deg); }
+.arrow-up { transform: rotate(-90deg); }
+
+.button-primary {
+    border-color: var(--primary-button-line);
+    background: var(--primary);
+    color: var(--on-primary);
+}
+.button-primary:hover { background: var(--primary-hover); }
+.button-accent { background: var(--accent); color: var(--on-accent); }
+.button-accent:hover { background: var(--accent-hover); }
+
+.text-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+}
+
+.text-link:hover { color: var(--accent-hover); }
+
+.hero-portrait {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-self: end;
+    width: min(100%, 28rem);
+    aspect-ratio: 1.2;
+    overflow: hidden;
+    place-items: center;
+    border-radius: 0.8rem;
+    background-color: var(--primary);
+    background-image:
+        radial-gradient(ellipse at center, transparent 20%, #102638bf 95%),
+        linear-gradient(#c4d4bc26 1px, transparent 1px),
+        linear-gradient(90deg, #c4d4bc26 1px, transparent 1px);
+    background-size: auto, 2.1rem 2.1rem, 2.1rem 2.1rem;
+    background-position: center;
+}
+
+.hero-portrait::before,
+.hero-portrait::after {
+    position: absolute;
+    z-index: -1;
+    width: 78%;
+    aspect-ratio: 1;
+    border: 1px solid #ebead348;
+    border-radius: 50%;
+    content: "";
+}
+
+.hero-portrait::after { width: 90%; opacity: 0.4; }
+
+.hero-portrait img {
+    width: 69%;
+    border-radius: 50%;
+    box-shadow: 0 1rem 2.5rem #151b17a3;
+}
+
+.proof-band {
+    border-block: 1px solid var(--line);
+    background: var(--surface-muted);
+}
+
+.proof {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-block: 1.55rem;
+}
+
+.proof div { padding-inline: clamp(0.75rem, 3vw, 2.75rem); }
+.proof div:first-child { padding-left: 0; }
+.proof div + div { border-left: 1px solid var(--line); }
+
+.proof dt {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3.25vw, 2.6rem);
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+}
+
+.proof dd { margin-top: 0.35rem; color: var(--meta); font-size: 0.875rem; }
+
+.section { padding-block: clamp(3.75rem, 7vw, 7.25rem); }
+.work-section { padding-top: clamp(3.25rem, 5vw, 5.75rem); }
+
+.section-head { margin-bottom: clamp(1.6rem, 3vw, 2.75rem); }
+
+.section-head h2, .contact-panel h2 { margin-top: 0.64rem; }
+
+.section-head > p:last-child {
+    max-width: 38rem;
+    margin-top: 0.85rem;
+    color: var(--body-text);
+}
+
+.case-study {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--surface-card);
+}
+
+.case-media { min-width: 0; background: var(--surface-muted); }
+
+.case-media video {
     width: 100%;
     height: auto;
-    max-width: 400px;
+    aspect-ratio: 1973 / 1098;
+    background: var(--primary);
     object-fit: contain;
 }
 
-/* 하이라이트 텍스트 */
-.highlight {
-    color: var(--netflix-orange);
-}
-
-/* 섹션 설명 텍스트 */
-.section-description {
-    font-size: 1.0rem;
-    color: var(--netflix-light-gray);
-    line-height: 1.6;
-}
-
-
-/* --------------------------------------------------------------------------
-   대시보드 슬라이더 - 대시보드 쇼케이스 영역
--------------------------------------------------------------------------- */
-.dashboard-slider-container {
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-}
-
-/* 대시보드 슬라이더 래퍼 */
-.dashboard-slider {
-    position: relative;
-    height: 400px;
-    overflow: hidden;
-}
-
-/* 개별 대시보드 슬라이드 */
-.dashboard-slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* 활성 대시보드 슬라이드 */
-.dashboard-slide.active {
-    opacity: 1;
-    z-index: 2;
-}
-
-/* 대시보드 카드 스타일 */
-.dashboard-card {
-    width: 100%;
-    max-width: 560px;
-    position: relative;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.dashboard-card:hover {
-    transform: scale(1.02);
-}
-
-/* 대시보드 썸네일 이미지 */
-.dashboard-thumbnail {
-    width: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-/* 대시보드 타이틀 */
-.dashboard-title {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
-    color: white;
-    font-size: 1.2rem;
-    margin: 0;
-}
-
-/* 대시보드 슬라이더 컨트롤 */
-.dashboard-slider-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-}
-
-/* 대시보드 슬라이더 버튼 */
-.dashboard-slider-btn {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: white;
-    margin: 0 10px;
-    transition: background-color 0.3s ease;
-}
-
-.dashboard-slider-btn:hover {
-    background: rgba(255,255,255,0.4);
-}
-
-/* 대시보드 슬라이더 도트 인디케이터 */
-.dashboard-slider-dots {
-    display: flex;
-    gap: 8px;
-}
-
-/* 도트 스타일 */
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: rgba(255,255,255,0.3);
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-/* 활성 도트 */
-.dot.active {
-    background-color: var(--netflix-red);
-}
-
-
-/* --------------------------------------------------------------------------
-   특성(Trait) 슬라이더 - 개인 특성 카드 영역
--------------------------------------------------------------------------- */
-.trait-slider-container {
-    position: relative;
-    margin-top: 2rem;
-    max-width: 1500px;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
-}
-
-/* 특성 슬라이더 */
-.trait-slider {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 1.5rem 0;
-    scroll-behavior: smooth;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-/* 스크롤바 숨김 */
-.trait-slider::-webkit-scrollbar {
-    display: none;
-}
-
-/* 특성 카드 스타일 */
-.trait-card {
-    flex: 0 0 auto;
-    width: 350px;
-    min-height: 280px;
-    background-color: var(--netflix-dark-gray);
-    border-radius: 12px;
-    padding: 2rem;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid #ffffff11;
-}
-
-/* 특성 카드 호버 효과 */
-.trait-card:hover {
-    transform: translateY(-5px) scale(1.02);
-    box-shadow: 0 10px 20px rgba(245, 117, 29, 0.2);
-}
-
-/* 특성 카드 타이틀 */
-.trait-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--netflix-white);
-    margin-bottom: 0.8rem;
-}
-
-/* 특성 카드 설명 */
-.trait-description {
-    font-size: 1.0rem;
-    color: var(--netflix-light-gray);
-    line-height: 1.6;
-}
-
-/* 특성 아이콘 */
-.trait-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 1rem auto;
-}
-
-/* 특성 슬라이더 이전/다음 버튼 */
-.trait-slider-prev,
-.trait-slider-next {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 4%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 10;
-}
-
-/* 호버 시 슬라이더 컨트롤 표시 */
-.trait-slider-container:hover .trait-slider-prev,
-.trait-slider-container:hover .trait-slider-next {
-    opacity: 1;
-}
-
-.trait-slider-prev {
-    left: 0;
-}
-
-.trait-slider-next {
-    right: 0;
-}
-
-
-/* --------------------------------------------------------------------------
-   콘텐츠 섹션 - 공통 섹션 스타일
--------------------------------------------------------------------------- */
-.content-section {
-    padding: 2rem;
-}
-
-/* 섹션 타이틀 - hero-title 기반 통일된 스타일 (섹션별 색상 변경 제외) */
-.section-title {
-    /* 텍스트 속성 - 기본 흰색, Intersection Observer 트리거 시 색상 변경 */
-    color: var(--netflix-white);
-    font-size: 2.5rem;
-    font-weight: bold;
-
-    /* 레이아웃 속성 */
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin: 0 0 1.5rem 0;
-    padding: 0;
-
-    /* 위치 및 효과 */
-    position: relative;
-    transition: color 0.5s ease, text-shadow 0.5s ease, transform 0.3s ease;
-}
-
-/* 섹션 타이틀 언더라인 - 기본 흰색 */
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--netflix-white), transparent);
-    border-radius: 2px;
-    transition: width 0.5s ease, background 0.5s ease;
-}
-
-/* 섹션별 활성 타이틀 언더라인 색상 */
-.section-experience.section-active .section-title::after {
-    width: 100px;
-    background: linear-gradient(90deg, transparent, #3498db, transparent);
-}
-
-.section-skills.section-active .section-title::after {
-    width: 100px;
-    background: linear-gradient(90deg, transparent, #2ecc71, transparent);
-}
-
-.section-awards.section-active .section-title::after {
-    width: 100px;
-    background: linear-gradient(90deg, transparent, #e67e22, transparent);
-}
-
-.section-projects.section-active .section-title::after {
-    width: 100px;
-    background: linear-gradient(90deg, transparent, #9b59b6, transparent);
-}
-
-/* 콘텐츠 서브타이틀 */
-.content-subtitle {
-    font-size: 1.0rem;
-    margin-bottom: 1.0rem;
-    color: var(--netflix-light-gray);
-    text-align: center;
-}
-
-/* 섹션별 활성 타이틀 색상 */
-.section-experience.section-active .section-title {
-    color: #3498db;
-    text-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
-}
-
-.section-skills.section-active .section-title {
-    color: #2ecc71;
-    text-shadow: 0 0 15px rgba(46, 204, 113, 0.5);
-}
-
-.section-awards.section-active .section-title {
-    color: #e67e22;
-    text-shadow: 0 0 15px rgba(230, 126, 34, 0.5);
-}
-
-.section-projects.section-active .section-title {
-    color: #9b59b6;
-    text-shadow: 0 0 15px rgba(155, 89, 182, 0.5);
-}
-
-
-/* --------------------------------------------------------------------------
-   카드 슬라이더 및 카드 - 경력/스킬/수상/프로젝트 카드
--------------------------------------------------------------------------- */
-.slider-container {
-    position: relative;
-}
-
-/* 슬라이더 컨트롤 버튼 (이전/다음) */
-.slider-controls {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 4%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 10;
-}
-
-/* 호버 시 슬라이더 컨트롤 표시 */
-.slider-container:hover .slider-controls {
-    opacity: 1;
-}
-
-.slider-prev {
-    left: 0;
-}
-
-.slider-next {
-    right: 0;
-}
-
-/* 슬라이더 컨트롤 아이콘 */
-.slider-controls i {
-    font-size: 2rem;
-    color: white;
-}
-
-/* 카드 슬라이더 래퍼 */
-.card-slider {
-    display: flex;
-    gap: 2rem;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 1.5rem 0;
-    scroll-behavior: smooth;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-/* 스크롤바 숨김 */
-.card-slider::-webkit-scrollbar {
-    display: none;
-}
-
-/* 카드 스타일 */
-.card {
-    flex: 0 0 auto;
-    width: 300px;
-    height: 220px;
-    background-color: var(--netflix-dark-gray);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
-    position: relative;
-    cursor: pointer;
-    filter: brightness(0.5);
-    opacity: 0.7;
-}
-
-/* 카드 호버 효과 */
-.card:hover {
-    transform: scale(1.05);
-    z-index: 20;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
-    filter: brightness(1);
-    opacity: 1;
-}
-
-/* 카드 정보는 모달에서 표시, 카드에서는 숨김 처리 */
-.card:hover .card-info {
-    opacity: 0;
-    transform: translateY(100%);
-}
-
-/* 카드 이미지 */
-.card-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* 카드 오버레이 - 하단 그라데이션 */
-.card-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
-    padding: 1rem;
-}
-
-/* 카드 타이틀 */
-.card-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-}
-
-/* 카드 서브타이틀 */
-.card-subtitle {
-    font-size: 0.8rem;
-    color: var(--netflix-light-gray);
-}
-
-/* 카드 정보 컨테이너 (숨김 처리) */
-.card-info {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: var(--netflix-dark-gray);
-    padding: 1rem;
-    transform: translateY(100%);
-    opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    z-index: 5;
-}
-
-/* 카드 설명 */
-.card-description {
-    font-size: 0.8rem;
-    margin-bottom: 0.5rem;
-    color: var(--netflix-light-gray);
-}
-
-/* 카드 태그 컨테이너 */
-.card-tags {
+.media-caption {
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.78rem 1rem;
+    color: var(--meta);
+    font-size: 0.875rem;
+}
+
+.media-caption .text-link { font-size: inherit; }
+
+.case-notes {
+    align-self: center;
+    padding: clamp(1.35rem, 3vw, 2.75rem);
+}
+
+.case-notes > p {
+    margin-top: 0.8rem;
+    color: var(--body-text);
+}
+
+.case-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    margin-block: 1.15rem;
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--line);
 }
 
-/* 태그 스타일 */
-.tag {
-    font-size: 0.7rem;
-    padding: 0.2rem 0.5rem;
-    background-color: var(--netflix-white);
-    border-radius: 10px;
-    color: var(--netflix-light-gray);
+.case-stats dt {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    line-height: 1.1;
 }
 
+.case-stats dd { color: var(--meta); font-size: 0.875rem; }
 
-/* --------------------------------------------------------------------------
-   모달 - 상세 정보 팝업
--------------------------------------------------------------------------- */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.8);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 200;
-    overflow-y: auto;
-    padding: 2rem;
+.gallery-title { margin-block: clamp(2rem, 4vw, 3.65rem) 1.25rem; }
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.6rem);
 }
 
-/* 모달 콘텐츠 컨테이너 */
-.modal-content {
-    background-color: var(--netflix-dark-gray);
+.dashboard-card, .project-card {
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: var(--surface-card);
+}
+
+.dashboard-link { display: block; height: 100%; border-radius: inherit; text-decoration: none; }
+
+.dashboard-image, .project-card > img {
     width: 100%;
-    max-width: 900px;
-    border-radius: 5px;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.65rem 0.65rem 0 0;
+    background: var(--surface-muted);
+}
+
+.dashboard-image {
+    display: grid;
+    place-items: center;
     overflow: hidden;
-    position: relative;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
+    padding: 0.6rem;
 }
 
-/* 모달 헤더 */
-.modal-header {
-    position: relative;
-    height: 400px;
-}
-
-/* 모달 헤더 이미지 */
-.modal-header-image {
+.dashboard-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    min-height: 0;
+    object-fit: contain;
 }
 
-/* 모달 헤더 오버레이 */
-.modal-header-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: linear-gradient(to top, var(--netflix-dark-gray) 0%, transparent 60%);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+.project-card > img { object-fit: cover; }
+.project-card:first-child > img { object-fit: contain; }
+
+.card-copy { padding: 1.1rem 1.2rem 1.3rem; }
+
+.card-copy h3, .card-copy h4 {
+    margin-block: 0.28rem 0.37rem;
 }
 
-/* 모달 타이틀 */
-.modal-title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
+.card-copy h4 { display: flex; align-items: start; justify-content: space-between; gap: 0.55rem; }
+.card-copy h4 .arrow { margin-top: 0.23em; }
+.dashboard-link h4 { color: var(--accent); }
+.dashboard-link:hover h4 { text-decoration: underline; text-underline-offset: 0.18em; }
+.dashboard-card:has(.dashboard-link:hover) { border-color: var(--accent); }
+.card-copy > p:last-child { color: var(--body-text); }
+.section-next { margin-top: 1.8rem; }
 
-/* 모달 서브타이틀 */
-.modal-subtitle {
-    font-size: 1rem;
-    color: var(--netflix-light-gray);
-    margin-bottom: 1rem;
-}
+.experience-section { border-block: 1px solid var(--line); }
 
-/* 모달 버튼 컨테이너 */
-.modal-buttons {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-/* 모달 본문 */
-.modal-body {
-    padding: 2rem;
-    overflow-y: auto;
-}
-
-/* 모달 섹션 */
-.modal-section {
-    margin-bottom: 2rem;
-}
-
-/* 모달 섹션 타이틀 */
-.modal-section-title {
-    font-size: 1.2rem;
-    margin-bottom: 1rem;
-    color: var(--netflix-white);
-}
-
-/* 모달 리소스 그리드 */
-.modal-resources {
+.experience-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(1.25rem, 7vw, 6.75rem);
+}
+
+.timeline { margin: 0; padding: 0; list-style: none; }
+
+.timeline li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.8rem;
+    padding-block: 1.05rem;
+    border-top: 1px solid var(--line);
+}
+
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.timeline .label { margin-top: 0.15rem; }
+.timeline .role { margin-block: 0.18rem; color: var(--meta); font-size: 0.875rem; }
+.timeline p:last-child { color: var(--body-text); }
+
+.skill-section { padding-block: clamp(2.5rem, 4vw, 4rem); border-bottom: 1px solid var(--line); }
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.45rem;
+}
+
+.skills dt { color: var(--card-title); font-weight: 600; }
+.skills dd { margin-top: 0.33rem; color: var(--body-text); }
+
+.recognition {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 1.75rem;
+    margin-top: clamp(2.35rem, 5vw, 4.25rem);
+    padding-top: 1.7rem;
+    border-top: 1px solid var(--line);
+}
+
+.recognition ul { margin: 0; padding: 0; list-style: none; }
+.recognition li { padding-block: 0.65rem; border-bottom: 1px solid var(--line); }
+.recognition li:first-child { padding-top: 0; }
+.recognition li strong, .recognition li span { display: block; }
+.recognition li span { color: var(--body-text); }
+
+.contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.8rem;
+    padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.contact-panel p:last-child {
+    max-width: 34rem;
+    margin-top: 0.8rem;
+    color: var(--body-text);
+}
+
+.contact-actions { display: grid; gap: 0.7rem; }
+.contact-actions .button { justify-content: space-between; min-width: 12.75rem; }
+.button-inverted { background: var(--on-primary); color: var(--primary); }
+.button-inverted:hover { background: #e2e8f0; }
+.button-outline { border-color: var(--meta); color: var(--on-primary); }
+.button-outline:hover { background: rgb(255 255 255 / 12%); }
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem 1.4rem;
+    padding-block: 1.3rem;
+    border-top: 1px solid var(--line);
+    color: var(--meta);
+    font-size: 0.875rem;
+}
+
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.65rem 1.35rem; }
+.footer-bottom a { text-decoration: none; }
+.footer-bottom a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+
+.dashboard-dialog {
+    width: min(72rem, 100% - 2rem);
+    max-height: 90dvh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--surface-card);
+    color: var(--heading);
+}
+
+.dashboard-dialog::backdrop { background: #101713d9; }
+
+.dialog-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-card);
 }
 
-/* 리소스 카드 */
-.resource-card {
-    background-color: var(--netflix-medium-gray);
-    padding: 1rem;
-    border-radius: 4px;
-}
+.dialog-image { width: 100%; }
 
-/* 리소스 타이틀 */
-.resource-title {
-    font-size: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-/* 리소스 링크 */
-.resource-link {
-    color: var(--netflix-light-gray);
-    text-decoration: none;
-    font-size: 0.8rem;
-    display: block;
-    margin-bottom: 0.3rem;
-}
-
-.resource-link:hover {
-    text-decoration: underline;
-}
-
-/* 모달 닫기 버튼 */
-.modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 1.5rem;
-    color: white;
-    background-color: transparent;
-    border: none;
+.dialog-close {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--control-line);
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--primary-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
     cursor: pointer;
-    z-index: 10;
+    white-space: nowrap;
 }
 
-/* 모달 슬라이더 컨트롤 */
-.modal-slider-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 2rem;
-    background-color: var(--netflix-dark-gray);
-    border-top: 1px solid var(--netflix-medium-gray);
+.dialog-close:hover { background: var(--surface-muted); }
+
+@media (max-width: 62rem) {
+    .wrap { width: calc(100% - 3.5rem); }
+    .case-study { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .case-media { align-self: center; }
 }
 
-/* 모달 슬라이더 버튼 */
-.modal-slider-btn {
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: white;
-    margin: 0 10px;
-    transition: background-color 0.3s ease;
+@media (max-width: 47rem) {
+    .wrap { width: calc(100% - 2.5rem); }
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-portrait { justify-self: start; }
+    .case-study, .experience-layout, .recognition { grid-template-columns: 1fr; }
+    .experience-layout .section-head { margin-bottom: 0.6rem; }
+    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.modal-slider-btn:hover {
-    background: rgba(255, 255, 255, 0.4);
+@media (max-width: 35rem) {
+    html { scroll-padding-top: 7rem; }
+    .site-nav { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.65rem; padding-block: 0.7rem 0.4rem; }
+    .nav-links { grid-column: 1 / -1; grid-row: 2; gap: 1.15rem; }
+    .nav-links a { padding-block: 0.32rem; }
+    .hero { padding-block: 2.8rem 2.45rem; }
+    .proof { gap: 0.55rem; padding-block: 1.05rem; }
+    .proof div { padding-inline: 0 0.1rem; }
+    .proof div + div { padding-left: 0.55rem; }
+    .proof dd { font-size: 0.8125rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.24rem; }
+    .contact-panel { grid-template-columns: 1fr; }
+    .contact-actions { max-width: 24rem; }
 }
 
-/* 모달 슬라이더 도트 컨테이너 */
-.modal-slider-dots {
-    display: flex;
-    gap: 8px;
-}
-
-/* 모달 슬라이더 도트 */
-.modal-slider-dots .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.3);
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-/* 활성 도트 */
-.modal-slider-dots .dot.active {
-    background-color: var(--netflix-red);
-}
-
-.modal-slider-dots .dot:hover {
-    background-color: rgba(255, 255, 255, 0.6);
-}
-
-
-/* --------------------------------------------------------------------------
-   버튼 - 공통 버튼 스타일
--------------------------------------------------------------------------- */
-.btn {
-    padding: 0.7rem 1.5rem;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
-    font-size: 1rem;
-}
-
-/* 기본 버튼 */
-.btn-primary {
-    background-color: var(--netflix-orange);
-    color: white;
-}
-
-/* 보조 버튼 */
-.btn-secondary {
-    background-color: rgba(109, 109, 110, 0.7);
-    color: white;
-}
-
-.btn:hover {
-    opacity: 0.8;
-}
-
-
-/* --------------------------------------------------------------------------
-   푸터 - 페이지 하단 영역
--------------------------------------------------------------------------- */
-footer {
-    padding: 2rem 4%;
-    background-color: var(--netflix-black);
-    color: var(--netflix-light-gray);
-    font-size: 0.8rem;
-    text-align: center;
-    margin-top: 2rem;
-}
-
-/* 푸터 타이틀 */
-.footer-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--netflix-light-gray);
-}
-
-/* 소셜 링크 컨테이너 */
-.social-links {
-    font-size: 1rem;
-    color: var(--netflix-light-gray);
-    margin-bottom: 0.3rem;
-}
-
-/* 소셜 링크 */
-.social-links a {
-    color: var(--netflix-light-gray);
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.social-links a:hover {
-    color: var(--netflix-orange);
-    text-decoration: underline;
-}
-
-
-/* ============================================================================
-   4. 유틸리티 (UTILITIES)
-============================================================================ */
-
-/* --------------------------------------------------------------------------
-   섹션 색상 및 효과 - 각 섹션별 테마 색상
--------------------------------------------------------------------------- */
-.section-experience {
-    --section-color: #3498db;
-}
-
-.section-skills {
-    --section-color: #2ecc71;
-}
-
-.section-awards {
-    --section-color: #e67e22;
-}
-
-.section-projects {
-    --section-color: #9b59b6;
-}
-
-/* 카테고리 배지 */
-.category-badge {
-    display: inline-block;
-    padding: 0.2rem 0.5rem;
-    background-color: var(--section-color);
-    color: white;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    margin-right: 0.5rem;
-}
-
-
-/* --------------------------------------------------------------------------
-   아이콘 스타일 - 특성 카드 아이콘
--------------------------------------------------------------------------- */
-.icon-clipboard,
-.icon-chat,
-.icon-briefcase,
-.icon-chat-bubble,
-.icon-chart,
-.icon-star {
-    background-color: var(--netflix-orange);
-    color: var(--netflix-white);
-}
-
-
-/* ============================================================================
-   5. 반응형 디자인 (RESPONSIVE DESIGN)
-============================================================================ */
-
-/* --------------------------------------------------------------------------
-   대형 데스크톱 - max-width: 1024px
--------------------------------------------------------------------------- */
-@media (max-width: 1024px) {
-    .hero-container {
-        text-align: center;
-    }
-
-    .hero-left,
-    .hero-right {
-        width: 100%;
-        padding: 0 4%;
-    }
-
-    .hero-right {
-        margin-top: 2rem;
-        margin-bottom: 2rem;
-    }
-
-    .dashboard-slider {
-        height: 350px;
-    }
-
-    .hero-content {
-        margin-top: 5vh;
-    }
-}
-
-
-/* --------------------------------------------------------------------------
-   태블릿 - max-width: 992px
--------------------------------------------------------------------------- */
-@media (max-width: 992px) {
-    .trait-card {
-        width: 300px;
-        min-height: 250px;
-    }
-}
-
-
-/* --------------------------------------------------------------------------
-   모바일 가로 - max-width: 768px
-   터치 친화적 인터페이스 및 레이아웃 최적화
--------------------------------------------------------------------------- */
-@media (max-width: 768px) {
-    /* 레이아웃 간격 축소 */
-    .content-section,
-    .hero-banner {
-        margin: 2rem auto;
-    }
-
-    .intro-section {
-        margin: 2rem auto;
-        padding: 1.5rem;
-    }
-
-    .content-section {
-        padding: 1.5rem;
-    }
-
-    /* 햄버거 메뉴 표시 */
-    .menu-toggle {
-        display: flex;
-    }
-
-    /* 네비게이션 모바일 레이아웃 */
-    .nav-links {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 75%;
-        max-width: 300px;
-        height: 100vh;
-        background-color: var(--netflix-black);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        transition: right 0.3s ease;
-        z-index: 101;
-        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .nav-links.active {
-        right: 0;
-    }
-
-    .nav-links li {
-        margin: 0;
-        width: 100%;
-        text-align: center;
-    }
-
-    /* 터치 친화적 네비게이션 링크 */
-    .nav-links a {
-        display: block;
-        font-size: 1.2rem;
-        padding: var(--touch-spacing) 1.5rem;
-        min-height: var(--touch-target-min);
-        line-height: var(--touch-target-min);
-    }
-
-    /* 히어로 배너 모바일 레이아웃 */
-    .hero-banner {
-        min-height: auto;
-        padding: 80px 0 40px 0;
-    }
-
-    .hero-container {
-        flex-direction: column-reverse;
-    }
-
-    .hero-left {
-        margin-top: 2rem;
-    }
-
-    .hero-right {
-        margin-top: 2rem;
-        margin-bottom: 0;
-        min-height: 350px;
-    }
-
-    .hero-title {
-        font-size: 2.2rem;
-    }
-
-    .profession-badges {
-        justify-content: center;
-    }
-
-    /* 터치 친화적 배지 */
-    .profession-badges .badge {
-        font-size: 0.85rem;
-        padding: 0.5rem 1rem;
-        min-height: 36px;
-    }
-
-    .social-links {
-        font-size: 0.9rem;
-    }
-
-    .hero-subtitle {
-        font-size: 1rem;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.8rem;
-        width: 100%;
-    }
-
-    /* 터치 친화적 버튼 */
-    .btn {
-        min-height: var(--touch-target-min);
-        padding: 0.75rem 1.5rem;
-        font-size: 1rem;
-        text-align: center;
-    }
-
-    /* 대시보드 슬라이더 모바일 */
-    .dashboard-slider {
-        height: 280px;
-    }
-
-    .dashboard-slider-controls {
-        margin-top: 15px;
-        gap: var(--touch-spacing);
-    }
-
-    /* 터치 친화적 슬라이더 버튼 */
-    .dashboard-slider-btn {
-        width: var(--touch-target-min);
-        height: var(--touch-target-min);
-    }
-
-    /* 터치 친화적 도트 인디케이터 */
-    .dot {
-        width: 12px;
-        height: 12px;
-    }
-
-    .dashboard-slider-dots {
-        gap: var(--touch-spacing);
-    }
-
-    .dashboard-title {
-        font-size: 1rem;
-        padding: 0.8rem;
-    }
-
-    /* 카드 모바일 레이아웃 - 터치 친화적 (밝기 효과 제거) */
-    .card {
-        width: 300px;
-        height: 200px;
-        filter: brightness(1);
-        opacity: 1;
-    }
-
-    /* 모바일에서 카드 호버 효과 비활성화 */
-    .card:hover {
-        transform: none;
-        box-shadow: none;
-    }
-
-    /* 모바일에서 카드 탭 시 활성화 효과 */
-    .card:active {
-        transform: scale(0.97);
-        box-shadow: 0 0 15px rgba(245, 117, 29, 0.3);
-    }
-
-    .card-slider {
-        gap: 1rem;
-        padding: 1rem 0;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .card {
-        scroll-snap-align: center;
-    }
-
-    /* 슬라이더 컨트롤 모바일 - 항상 표시 */
-    .slider-controls {
-        opacity: 0.7;
-        width: 40px;
-    }
-
-    .slider-controls i {
-        font-size: 1.5rem;
-    }
-
-    /* 모달 모바일 레이아웃 - 수직 중앙 정렬 및 적절한 크기 */
-    .modal {
-        padding: 1rem;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .modal-content {
-        max-width: 95%;
-        max-height: 85vh;
-        border-radius: 8px;
-        margin: auto;
-    }
-
-    .modal-header {
-        height: 200px;
-    }
-
-    .modal-header-overlay {
-        padding: 1.5rem;
-    }
-
-    .modal-title {
-        font-size: 1.4rem;
-    }
-
-    .modal-subtitle {
-        font-size: 0.85rem;
-    }
-
-    .modal-body {
-        padding: 1.25rem;
-    }
-
-    /* 터치 친화적 모달 닫기 버튼 */
-    .modal-close {
-        width: var(--touch-target-min);
-        height: var(--touch-target-min);
-        font-size: 1.8rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(0, 0, 0, 0.5);
-        border-radius: 50%;
-    }
-
-    /* 터치 친화적 모달 슬라이더 버튼 */
-    .modal-slider-btn {
-        width: var(--touch-target-min);
-        height: var(--touch-target-min);
-    }
-
-    .modal-slider-dots .dot {
-        width: 12px;
-        height: 12px;
-    }
-
-    .modal-slider-dots {
-        gap: var(--touch-spacing);
-    }
-
-    .modal-buttons {
-        flex-wrap: wrap;
-    }
-
-    .modal-buttons .btn {
-        flex: 1;
-        min-width: 120px;
-    }
-
-    /* 모달 리소스 그리드 모바일 */
-    .modal-resources {
-        grid-template-columns: 1fr;
-    }
-
-    /* 터치 친화적 리소스 링크 */
-    .resource-link {
-        padding: 0.5rem 0;
-        min-height: 36px;
-        display: flex;
-        align-items: center;
-    }
-
-    /* 섹션 타이틀 - 태블릿/모바일 (hero-title 기반) */
-    .section-title {
-        font-size: 1.8rem;
-        font-weight: bold;
-        text-align: center;
-        margin: 0 0 1.2rem 0;
-        padding: 0;
-    }
-
-    .section-title::after {
-        width: 50px;
-        height: 2px;
-        bottom: -6px;
-    }
-
-    .section-experience.section-active .section-title::after,
-    .section-skills.section-active .section-title::after,
-    .section-awards.section-active .section-title::after,
-    .section-projects.section-active .section-title::after {
-        width: 80px;
-    }
-
-    .content-subtitle {
-        font-size: 1rem;
-    }
-
-    /* 특성 슬라이더 모바일 - 터치 스크롤 최적화 */
-    .trait-slider-container {
-        padding: 0 1rem;
-    }
-
-    .trait-slider {
-        gap: 1rem;
-        padding: 1rem 0;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .trait-card {
-        width: 300px;
-        min-height: 280px;
-        padding: 1.5rem;
-        scroll-snap-align: center;
-    }
-
-    /* 모바일에서 특성 카드 탭 효과 */
-    .trait-card:active {
-        transform: scale(0.98);
-        box-shadow: 0 5px 15px rgba(245, 117, 29, 0.3);
-    }
-
-    /* 특성 슬라이더 컨트롤 - 모바일에서 항상 표시 */
-    .trait-slider-prev,
-    .trait-slider-next {
-        opacity: 0.6;
-        width: 40px;
-    }
-
-    .trait-title {
-        font-size: 1.3rem;
-    }
-
-    .trait-description {
-        font-size: 0.95rem;
-    }
-
-    /* 푸터 모바일 */
-    footer {
-        padding: 2rem 5%;
-    }
-
-    .footer-title {
-        font-size: 1.3rem;
-    }
-
-    /* 터치 친화적 소셜 링크 */
-    .social-links a {
-        display: inline-block;
-        padding: 0.5rem;
-        min-height: 36px;
-    }
-}
-
-
-/* --------------------------------------------------------------------------
-   모바일 세로 - max-width: 576px
-   세로 모드 최적화 및 터치 인터랙션 강화
--------------------------------------------------------------------------- */
-@media (max-width: 576px) {
-    /* 레이아웃 간격 추가 축소 */
-    .content-section,
-    .hero-banner,
-    .intro-section {
-        margin: 1.5rem auto;
-    }
-
-    .content-section {
-        padding: 1rem;
-    }
-
-    /* 카드 세로 모바일 */
-    .card {
-        width: 280px;
-        height: 180px;
-    }
-
-    .card-slider {
-        gap: 0.8rem;
-        padding: 0.8rem 0;
-    }
-
-    .card-title {
-        font-size: 1.2rem;
-    }
-
-    .card-subtitle {
-        font-size: 0.75rem;
-    }
-
-    .card-overlay {
-        padding: 0.8rem;
-    }
-
-    /* 슬라이더 컨트롤 더 넓게 */
-    .slider-controls {
-        width: 36px;
-    }
-
-    /* 특성 카드 세로 모바일 */
-    .trait-card {
-        width: calc(100vw - 60px);
-        max-width: 300px;
-        min-height: 300px;
-        padding: 1.5rem;
-    }
-
-    .trait-slider-container {
-        padding: 0 0.5rem;
-    }
-
-    .trait-slider {
-        gap: 0.8rem;
-        padding: 0.8rem 0;
-    }
-
-    /* 터치 친화적 슬라이더 컨트롤 */
-    .trait-slider-prev,
-    .trait-slider-next {
-        width: 36px;
-        min-width: 36px;
-    }
-
-    .trait-title {
-        font-size: 1.2rem;
-        margin-bottom: 0.6rem;
-    }
-
-    .trait-description {
-        font-size: 0.9rem;
-        line-height: 1.5;
-    }
-
-    .trait-icon {
-        width: 40px;
-        height: 40px;
-        margin: 0.8rem auto;
-    }
-
-    /* 모달 세로 모바일 - 수직 중앙 유지 */
-    .modal {
-        padding: 0.75rem;
-    }
-
-    .modal-content {
-        max-width: 98%;
-        max-height: 88vh;
-    }
-
-    .modal-header {
-        height: 170px;
-    }
-
-    .modal-title {
-        font-size: 1.25rem;
-    }
-
-    .modal-section-title {
-        font-size: 1.05rem;
-    }
-
-    .modal-buttons {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .modal-buttons .btn {
-        width: 100%;
-        min-width: auto;
-    }
-
-    /* 대시보드 슬라이더 세로 모바일 */
-    .dashboard-slider {
-        height: 220px;
-    }
-
-    .dashboard-card {
-        max-width: calc(100vw - 40px);
-    }
-
-    /* 프로필 이미지 */
-    .profile-picture {
-        max-width: 300px;
-    }
-}
-
-
-/* --------------------------------------------------------------------------
-   소형 모바일 - max-width: 480px
-   소형 화면 최적화 및 가독성 강화
--------------------------------------------------------------------------- */
-@media (max-width: 480px) {
-    /* 레이아웃 최소 간격 */
-    .content-section,
-    .hero-banner,
-    .intro-section {
-        margin: 1rem auto;
-    }
-
-    .content-section {
-        padding: 0.8rem;
-    }
-
-    .intro-section {
-        padding: 1rem;
-    }
-
-    /* 히어로 배너 소형 모바일 */
-    .hero-banner {
-        padding: 70px 0 25px 0;
-    }
-
-    .hero-left {
-        padding: 0 5%;
-    }
-
-    .hero-right {
-        min-height: 280px;
-        padding: 0 5%;
-    }
-
-    .hero-content {
-        margin-top: 2vh;
-    }
-
-    .hero-title {
-        font-size: 1.7rem;
-    }
-
-    .hero-subtitle {
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
-    }
-
-    /* 터치 친화적 배지 - 소형 */
-    .profession-badges {
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .profession-badges .badge {
-        font-size: 0.75rem;
-        padding: 0.4rem 0.8rem;
-        min-height: 32px;
-    }
-
-    .social-links {
-        font-size: 0.8rem;
-    }
-
-    /* 버튼 소형 모바일 - 터치 친화적 유지 */
-    .btn {
-        width: 100%;
-        min-height: 42px;
-        padding: 0.6rem 1rem;
-        font-size: 0.9rem;
-    }
-
-    /* 대시보드 슬라이더 소형 모바일 */
-    .dashboard-slider {
-        height: 180px;
-    }
-
-    .dashboard-card {
-        max-width: calc(100vw - 30px);
-    }
-
-    .dashboard-title {
-        font-size: 0.9rem;
-        padding: 0.6rem;
-    }
-
-    .dashboard-slider-controls {
-        margin-top: 10px;
-    }
-
-    .dashboard-slider-btn {
-        width: 40px;
-        height: 40px;
-    }
-
-    /* 섹션 타이틀 - 소형 모바일 (hero-title 기반) */
-    .section-title {
-        font-size: 1.5rem;
-        font-weight: bold;
-        text-align: center;
-        margin: 0 0 1rem 0;
-        padding: 0;
-    }
-
-    .section-title::after {
-        width: 40px;
-        bottom: -5px;
-    }
-
-    .section-experience.section-active .section-title::after,
-    .section-skills.section-active .section-title::after,
-    .section-awards.section-active .section-title::after,
-    .section-projects.section-active .section-title::after {
-        width: 60px;
-    }
-
-    .content-subtitle {
-        font-size: 0.9rem;
-    }
-
-    /* 네비게이션 소형 모바일 */
-    .nav-links {
-        width: 85%;
-        max-width: none;
-    }
-
-    .nav-links a {
-        font-size: 1.1rem;
-        padding: 1rem;
-    }
-
-    .logo {
-        font-size: 1.3rem;
-    }
-
-    /* 카드 소형 모바일 */
-    .card {
-        width: 260px;
-        height: 170px;
-    }
-
-    .card-slider {
-        gap: 0.6rem;
-    }
-
-    .card-title {
-        font-size: 1.1rem;
-        margin-bottom: 0.3rem;
-    }
-
-    .card-subtitle {
-        font-size: 0.7rem;
-    }
-
-    /* 슬라이더 컨트롤 소형 */
-    .slider-controls {
-        width: 32px;
-    }
-
-    .slider-controls i {
-        font-size: 1.2rem;
-    }
-
-    /* 소형 화면 특성 카드 */
-    .trait-card {
-        width: calc(100vw - 50px);
-        max-width: 280px;
-        min-height: 320px;
-        padding: 1.2rem;
-    }
-
-    .trait-slider-container {
-        padding: 0;
-    }
-
-    .trait-slider {
-        gap: 0.6rem;
-        padding: 0.6rem 0.5rem;
-    }
-
-    .trait-title {
-        font-size: 1.1rem;
-    }
-
-    .trait-description {
-        font-size: 0.85rem;
-    }
-
-    .trait-icon {
-        width: 36px;
-        height: 36px;
-    }
-
-    /* 터치 친화적 슬라이더 컨트롤 */
-    .trait-slider-prev,
-    .trait-slider-next {
-        width: 32px;
-        min-width: 32px;
-    }
-
-    /* 모달 소형 모바일 - 수직 중앙 유지 */
-    .modal {
-        padding: 0.5rem;
-    }
-
-    .modal-content {
-        max-width: 100%;
-        max-height: 90vh;
-        border-radius: 6px;
-    }
-
-    .modal-header {
-        height: 150px;
-    }
-
-    .modal-header-overlay {
-        padding: 0.8rem;
-    }
-
-    .modal-title {
-        font-size: 1.15rem;
-        margin-bottom: 0.4rem;
-    }
-
-    .modal-subtitle {
-        font-size: 0.75rem;
-        margin-bottom: 0.4rem;
-    }
-
-    .modal-body {
-        padding: 0.8rem;
-    }
-
-    .modal-section {
-        margin-bottom: 1.2rem;
-    }
-
-    .modal-section-title {
-        font-size: 0.95rem;
-        margin-bottom: 0.6rem;
-    }
-
-    .modal-slider-controls {
-        padding: 0.6rem 0.8rem;
-    }
-
-    .modal-slider-btn {
-        width: 38px;
-        height: 38px;
-        margin: 0 6px;
-    }
-
-    .modal-slider-dots .dot {
-        width: 10px;
-        height: 10px;
-    }
-
-    /* 리소스 카드 소형 */
-    .resource-card {
-        padding: 0.8rem;
-    }
-
-    .resource-title {
-        font-size: 0.9rem;
-    }
-
-    .resource-link {
-        font-size: 0.75rem;
-    }
-
-    /* 푸터 소형 모바일 */
-    footer {
-        padding: 1.5rem 5%;
-        margin-top: 1.5rem;
-    }
-
-    .footer-title {
-        font-size: 1.2rem;
-        margin-bottom: 1rem;
-    }
-
-    .social-links {
-        font-size: 0.75rem;
-    }
-
-    /* 프로필 이미지 소형 */
-    .profile-picture {
-        max-width: 250px;
-    }
-
-    .section-description {
-        font-size: 0.9rem;
-    }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
