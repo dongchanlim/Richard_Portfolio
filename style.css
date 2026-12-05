@@ -447,7 +447,7 @@ h3, h4, .dialog-bar h2 {
 .case-media video {
     width: 100%;
     height: auto;
-    aspect-ratio: 1973 / 1098;
+    aspect-ratio: 16 / 9;
     background: var(--primary);
     object-fit: contain;
 }
@@ -470,6 +470,7 @@ h3, h4, .dialog-bar h2 {
 }
 
 .case-notes > p { margin-top: 0.8rem; color: var(--body-text); }
+.case-source { display: inline-block; margin-top: 0.8rem; }
 
 .case-stats, .proof {
     display: grid;
@@ -549,7 +550,9 @@ h3, h4, .dialog-bar h2 {
 .carousel-control:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .carousel-control:disabled { opacity: 0.45; cursor: default; }
 
-.dashboard-link { display: block; height: 100%; border-radius: inherit; text-decoration: none; }
+.dashboard-card { display: flex; flex-direction: column; }
+.dashboard-link { display: block; flex: 1; border-radius: inherit; text-decoration: none; }
+.dashboard-actions { padding: 0 clamp(0.95rem, 2.2vw, 1.3rem) 0.9rem; font-size: 0.875rem; }
 
 .card-image {
     display: grid;
@@ -664,7 +667,9 @@ h3, h4, .dialog-bar h2 {
     background: var(--surface-card);
 }
 
-.dialog-image { width: 100%; }
+.dialog-image, .dialog-video { width: 100%; }
+.dialog-video { aspect-ratio: 16 / 9; max-height: 75dvh; background: var(--primary); }
+.dashboard-dialog [hidden] { display: none; }
 
 .dialog-close {
     padding: 0.35rem 0.7rem;

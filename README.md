@@ -6,7 +6,7 @@ Start at `index.html` to browse Case, Experience, Tools, and Course / Awards.
 
 Edit [portfolio-content.json](portfolio-content.json). Add an object to the matching array using an existing entry as a model.
 
-- `cases` adds a dashboard card with an image preview. The featured funnel walkthrough lives in `index.html`.
+- `cases` adds a dashboard card with an image preview. Add a `walkthrough` path to link to a video from the card. The featured AE101 case lives in `index.html`.
 - `experience` adds a role. An optional `details` array adds expandable role highlights. Use `highlights` to add a career metric.
 - `tools` adds a tool group. Add an item to an existing group to show another tool.
 - `courses` adds a course or learning resource. Set `url` to link its title.

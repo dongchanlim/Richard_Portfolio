@@ -33,6 +33,7 @@ const dashboardDialog = document.querySelector(".dashboard-dialog");
 if (typeof dashboardDialog?.showModal === "function") {
     const dialogTitle = dashboardDialog.querySelector("h2");
     const dialogImage = dashboardDialog.querySelector(".dialog-image");
+    const dialogVideo = dashboardDialog.querySelector(".dialog-video");
 
     for (const link of document.querySelectorAll("[data-dashboard]")) {
         link.addEventListener("click", (event) => {
@@ -43,11 +44,18 @@ if (typeof dashboardDialog?.showModal === "function") {
 
             const thumbnail = link.querySelector("img");
             const heading = link.querySelector("h4");
-            dialogTitle.textContent = heading?.textContent.trim() ||
-                "Marketing funnel dashboard";
-            dialogImage.alt = thumbnail?.alt ||
-                "Marketing funnel dashboard showing visits, signups, and purchases by channel";
-            dialogImage.src = link.href;
+            const isVideo = link.dataset.dashboard === "video";
+
+            dialogTitle.textContent = link.dataset.dashboardTitle || heading?.textContent.trim() || "Dashboard preview";
+            dialogImage.hidden = isVideo;
+            dialogVideo.hidden = !isVideo;
+            if (isVideo) {
+                dialogVideo.poster = link.dataset.dashboardPoster;
+                dialogVideo.src = link.href;
+            } else {
+                dialogImage.alt = link.dataset.dashboardAlt || thumbnail?.alt || "";
+                dialogImage.src = link.href;
+            }
 
             event.preventDefault();
             dashboardDialog.showModal();
@@ -57,6 +65,14 @@ if (typeof dashboardDialog?.showModal === "function") {
     dashboardDialog.addEventListener("click", (event) => {
         if (event.target === dashboardDialog) {
             dashboardDialog.close();
+        }
+    });
+
+    dashboardDialog.addEventListener("close", () => {
+        if (dialogVideo.hasAttribute("src")) {
+            dialogVideo.pause();
+            dialogVideo.removeAttribute("src");
+            dialogVideo.load();
         }
     });
 }

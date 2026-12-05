@@ -11,12 +11,31 @@ const escape = (value) => String(value)
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-function imageSource({ src }) {
+function assetPath(src) {
     return escape(src.split("/").map(encodeURIComponent).join("/"));
 }
 
 function renderImage(image) {
-    return `<img src="${imageSource(image)}" alt="${escape(image.alt)}" width="${escape(image.width)}" height="${escape(image.height)}" loading="lazy">`;
+    return `<img src="${assetPath(image.src)}" alt="${escape(image.alt)}" width="${escape(image.width)}" height="${escape(image.height)}" loading="lazy">`;
+}
+
+function renderCase({ title, tool, description, image, walkthrough }) {
+    const poster = assetPath(image.src);
+    const videoLink = walkthrough ? `
+    <div class="dashboard-actions">
+        <a class="text-link" href="${assetPath(walkthrough)}" data-dashboard="video" data-dashboard-title="${escape(title)} walkthrough" data-dashboard-poster="${poster}">Watch walkthrough <span class="arrow arrow-out" aria-hidden="true"></span></a>
+    </div>` : "";
+
+    return `<article class="content-card dashboard-card">
+    <a class="dashboard-link" href="${poster}" data-dashboard>
+        <div class="card-image">${renderImage(image)}</div>
+        <div class="card-copy">
+            <p class="chip content-chip">${escape(tool)}</p>
+            <h4>${escape(title)} <span class="arrow arrow-out" aria-hidden="true"></span></h4>
+            <p>${escape(description)}</p>
+        </div>
+    </a>${videoLink}
+</article>`;
 }
 
 function renderCourse({ title, provider, description, image, url }) {
@@ -54,16 +73,7 @@ ${details.map((detail) => `                <li>${escape(detail)}</li>`).join("\n
 }
 
 const renderers = {
-    cases: ({ title, tool, description, image }) => `<article class="content-card dashboard-card">
-    <a class="dashboard-link" href="${imageSource(image)}" data-dashboard>
-        <div class="card-image">${renderImage(image)}</div>
-        <div class="card-copy">
-            <p class="chip content-chip">${escape(tool)}</p>
-            <h4>${escape(title)} <span class="arrow arrow-out" aria-hidden="true"></span></h4>
-            <p>${escape(description)}</p>
-        </div>
-    </a>
-</article>`,
+    cases: renderCase,
     highlights: ({ value, label }) => `<div><dt>${escape(value)}</dt><dd>${escape(label)}</dd></div>`,
     experience: renderExperience,
     tools: ({ group, items }) => `<article class="content-card card-copy tool-group">

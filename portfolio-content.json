@@ -12,6 +12,18 @@
       }
     },
     {
+      "title": "Marketing funnel dashboard",
+      "tool": "Power BI",
+      "description": "Follow 1,000 visits through 591 signups and 155 purchases. The largest drop follows signup. Compare conversion and average order value across channels.",
+      "image": {
+        "src": "img/dashboard 3.jpg",
+        "alt": "Marketing funnel dashboard showing visits, signups, purchases, and sales performance by channel",
+        "width": 1973,
+        "height": 1098
+      },
+      "walkthrough": "video/dashboard.mp4"
+    },
+    {
       "title": "AdventureWorks reporting",
       "tool": "Power BI",
       "description": "Explore company performance by region and over time.",
