@@ -1,0 +1,132 @@
+{
+  "cases": [
+    {
+      "title": "Advertising campaigns",
+      "tool": "Power BI",
+      "description": "Compare spending and engagement across marketing channels.",
+      "image": {
+        "src": "img/Campaign Dashboard.png",
+        "alt": "Advertising dashboard with impressions, clicks, and spend by channel",
+        "width": 1968,
+        "height": 1109
+      }
+    },
+    {
+      "title": "AdventureWorks reporting",
+      "tool": "Power BI",
+      "description": "Explore company performance by region and over time.",
+      "image": {
+        "src": "img/AdventureWorks Dashboard.png",
+        "alt": "AdventureWorks report with regional maps, charts, and tables",
+        "width": 1967,
+        "height": 1104
+      }
+    },
+    {
+      "title": "Airbnb listing analysis",
+      "tool": "Tableau",
+      "description": "Explore how listing prices vary by location and property characteristics.",
+      "image": {
+        "src": "img/Airbnb Dashbaord.png",
+        "alt": "Airbnb analysis with price charts, a listing map, and a calendar heatmap",
+        "width": 1454,
+        "height": 1182
+      }
+    }
+  ],
+  "highlights": [
+    { "value": "5+ years", "label": "In analytics and business systems" },
+    { "value": "200+", "label": "Construction projects tracked in Domo" },
+    { "value": "10,000+", "label": "Students covered by a predictive model" }
+  ],
+  "experience": [
+    {
+      "period": "2025–2026",
+      "company": "Hyundai Capital America",
+      "role": "Business Systems Engineer",
+      "description": "Consolidated financial calculations and validation controls in the back-office system."
+    },
+    {
+      "period": "2024",
+      "company": "Layton Construction",
+      "role": "Data Analyst",
+      "description": "Built interactive Domo dashboards to track KPIs across 200+ construction projects."
+    },
+    {
+      "period": "2021–2023",
+      "company": "Amazon Web Services",
+      "role": "Data / BI Engineer",
+      "description": "Designed Delta Lake models to streamline Excel-heavy workflows for finance teams."
+    },
+    {
+      "period": "2021",
+      "company": "Offerpad",
+      "role": "Business Intelligence Analyst",
+      "description": "Ran A/B tests using behavioral segments, improving engagement by 15%."
+    },
+    {
+      "period": "2020–2021",
+      "company": "BYU–Pathway",
+      "role": "Data Consultant",
+      "description": "Applied a predictive model to identify student success risks for 10,000+ online students."
+    }
+  ],
+  "tools": [
+    { "group": "Business intelligence", "items": ["Power BI", "Tableau", "Domo", "Amazon QuickSight"] },
+    { "group": "Data engineering", "items": ["SQL", "Python", "R", "Apache Spark", "AWS", "Azure"] },
+    { "group": "Machine learning", "items": ["TensorFlow", "AutoML", "scikit-learn", "caret"] },
+    { "group": "Project delivery", "items": ["Jira", "Confluence", "Notion", "Scrum"] }
+  ],
+  "courses": [
+    {
+      "title": "Templates for data and AI",
+      "provider": "Notion",
+      "description": "Reusable templates for AI prompts, content tracking, and productivity.",
+      "image": {
+        "src": "img/notion.png",
+        "alt": "Richard’s Notion templates for data, AI, and career planning",
+        "width": 1150,
+        "height": 497
+      }
+    },
+    {
+      "title": "Build business dashboards",
+      "provider": "Class 101",
+      "description": "A course I created and taught on using T-SQL and Power BI to build dashboards.",
+      "image": {
+        "src": "img/class.jpg",
+        "alt": "SQL and Power BI course graphic with a dashboard on a laptop",
+        "width": 1170,
+        "height": 780
+      }
+    },
+    {
+      "title": "Business analytics and AI",
+      "provider": "FastCampus",
+      "description": "An online course on applying data analysis and AI to business problems.",
+      "image": {
+        "src": "img/FastCampus.jpg",
+        "alt": "FastCampus business analytics course featuring Richard Lim",
+        "width": 800,
+        "height": 420
+      }
+    }
+  ],
+  "awards": [
+    {
+      "placement": "2nd place",
+      "title": "MSBA Capstone Competition",
+      "description": "Predictive maintenance for Swire Coca-Cola"
+    },
+    {
+      "placement": "3rd place",
+      "title": "Game Day Analytics Challenge",
+      "description": "Evaluated Super Bowl ads across 59 brands"
+    },
+    {
+      "placement": "4th place",
+      "title": "Domo Student Case Competition",
+      "description": "Analyzed hospital nurse turnover using Domo"
+    }
+  ]
+}

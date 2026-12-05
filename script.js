@@ -1,3 +1,33 @@
+const heroAnswer = document.getElementById("hero-answer");
+const heroTopics = document.querySelectorAll("[data-hero-topic]");
+let openTopic = null;
+
+for (const topic of heroTopics) {
+    const preview = document.getElementById(topic.dataset.heroTopic);
+    topic.setAttribute("aria-controls", heroAnswer.id);
+    topic.setAttribute("aria-expanded", "false");
+
+    topic.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        event.preventDefault();
+        openTopic?.setAttribute("aria-expanded", "false");
+
+        if (topic === openTopic) {
+            heroAnswer.replaceChildren();
+            openTopic = null;
+            return;
+        }
+
+        topic.setAttribute("aria-expanded", "true");
+        heroAnswer.replaceChildren(preview.content.cloneNode(true));
+        openTopic = topic;
+    });
+}
+
 const dashboardDialog = document.querySelector(".dashboard-dialog");
 
 if (typeof dashboardDialog?.showModal === "function") {
