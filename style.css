@@ -1,7 +1,8 @@
 :root {
     color-scheme: light dark;
     --nav-height: 4.65rem;
-    --header-height: calc(var(--nav-height) + 1px);
+    --scroll-guide-height: 0px;
+    --header-height: calc(var(--nav-height) + var(--scroll-guide-height) + 1px);
     --surface: #fafaf9;
     --surface-card: #fff;
     --surface-muted: #f8fafc;
@@ -25,6 +26,8 @@
     --accent-on-primary: #ffb78b;
     --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+
+:root:has(.scroll-guide:not([hidden])) { --scroll-guide-height: 2.05rem; }
 
 @media (prefers-color-scheme: dark) {
     :root {
@@ -62,7 +65,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6.25rem;
+    scroll-padding-top: calc(6.25rem + var(--scroll-guide-height));
 }
 
 body {
@@ -120,6 +123,39 @@ button { font: inherit; }
 }
 
 .site-nav a { text-decoration: none; }
+.site-nav a[aria-current="location"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.3em; }
+
+.scroll-guide {
+    height: var(--scroll-guide-height);
+    border-top: 1px solid var(--line);
+    background: var(--surface-card);
+}
+
+.scroll-guide-inner {
+    display: grid;
+    grid-template-columns: minmax(6.4rem, auto) 1fr;
+    align-items: center;
+    gap: 0.55rem 0.9rem;
+    height: 100%;
+    color: var(--body-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.scroll-guide progress {
+    appearance: none;
+    width: 100%;
+    height: 0.26rem;
+    border: 0;
+    border-radius: 2rem;
+    overflow: hidden;
+    background: var(--line);
+    color: var(--accent);
+}
+
+.scroll-guide progress::-webkit-progress-bar { background: var(--line); }
+.scroll-guide progress::-webkit-progress-value { background: var(--accent); }
+.scroll-guide progress::-moz-progress-bar { background: var(--accent); }
 
 .wordmark {
     display: inline-flex;
@@ -734,7 +770,7 @@ h3, h4, .dialog-bar h2 {
 
 @media (max-width: 43rem) {
     :root { --nav-height: 6.25rem; }
-    html { scroll-padding-top: 7rem; }
+    html { scroll-padding-top: calc(7rem + var(--scroll-guide-height)); }
     .site-nav {
         display: grid;
         grid-template-columns: 1fr auto;
@@ -819,12 +855,52 @@ h3, h4, .dialog-bar h2 {
 }
 
 @media (max-height: 37rem) {
+    :root:has(.scroll-guide:not([hidden])) { --scroll-guide-height: 1.625rem; }
     .hero { padding-block: 0.55rem; }
     .hero-identity { gap: 0.55rem; }
     .hero-profile { max-inline-size: 22svh; }
     .hero-roles { margin-top: 0.65rem; }
     .hero-prompt { margin-top: 0.65rem; line-height: 1.5; }
     .hero-topic-picker { margin-top: 0.85rem; }
+    .portfolio-motion .hero-profile { max-inline-size: 19svh; }
+    .portfolio-motion .hero-prompt { font-size: 1rem; }
+    .portfolio-motion .hero-topic-picker { margin-top: 0.65rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-motion :is(.hero-identity, .hero-roles, .hero-prompt, .hero-topic-picker, .hero-answer > *, .motion-revealed) {
+        animation: reveal-in 390ms cubic-bezier(0.2, 0.7, 0.25, 1) backwards;
+    }
+
+    .portfolio-motion .hero-roles { animation-delay: 60ms; }
+    .portfolio-motion .hero-prompt { animation-delay: 110ms; }
+    .portfolio-motion .hero-topic-picker { animation-delay: 150ms; }
+    .portfolio-motion .site-nav a { transition: color 200ms ease-out; }
+    .scroll-guide progress::-webkit-progress-value { transition: width 140ms linear; }
+
+    @keyframes reveal-in {
+        from { opacity: 0.35; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portfolio-motion .card-row:has(.dashboard-link, .card-title-link) { padding-block: 0.45rem 0.65rem; }
+
+    .portfolio-motion :is(.dashboard-card, .content-card:has(.card-title-link, .experience-details)) {
+        transition: transform 180ms cubic-bezier(0.2, 0.7, 0.25, 1), box-shadow 180ms ease-out;
+    }
+
+    .portfolio-motion :is(.dashboard-card, .content-card:has(.card-title-link, .experience-details)):hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px #0f172a30;
+    }
+
+    .portfolio-motion .card-row.is-scrolling > .content-card {
+        transform: none;
+        box-shadow: none;
+        transition: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
