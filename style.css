@@ -236,6 +236,8 @@ h3, h4, .dialog-bar h2 {
     gap: 1.15rem;
 }
 
+.hero-identity em { color: var(--accent); font-style: normal; }
+
 .hero-profile {
     /* Let the title size the track, then use its golden section for the portrait. */
     contain: inline-size;
@@ -294,6 +296,7 @@ h3, h4, .dialog-bar h2 {
 }
 
 .hero-prompt em { color: var(--accent); font-style: normal; }
+
 
 .hero-topics {
     display: grid;
