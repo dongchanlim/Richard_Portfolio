@@ -131,32 +131,6 @@ button { font: inherit; }
     background: var(--surface-card);
 }
 
-.scroll-guide-inner {
-    display: grid;
-    grid-template-columns: minmax(6.4rem, auto) 1fr;
-    align-items: center;
-    gap: 0.55rem 0.9rem;
-    height: 100%;
-    color: var(--body-text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-}
-
-.scroll-guide progress {
-    appearance: none;
-    width: 100%;
-    height: 0.26rem;
-    border: 0;
-    border-radius: 2rem;
-    overflow: hidden;
-    background: var(--line);
-    color: var(--accent);
-}
-
-.scroll-guide progress::-webkit-progress-bar { background: var(--line); }
-.scroll-guide progress::-webkit-progress-value { background: var(--accent); }
-.scroll-guide progress::-moz-progress-bar { background: var(--accent); }
-
 .wordmark {
     display: inline-flex;
     align-items: center;
