@@ -67,65 +67,21 @@ for (const topic of heroTopicList.querySelectorAll("[data-hero-topic]")) {
     });
 }
 
-const scrollGuide = document.querySelector(".scroll-guide");
+const portfolioMotion = document.documentElement.classList.contains("portfolio-motion");
 const canLiftCards = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-if (scrollGuide) {
-    const progress = scrollGuide.querySelector("progress");
-    const sectionLabel = scrollGuide.querySelector(".scroll-guide-section");
-    const header = document.querySelector(".site-header");
-    const chapterLinks = [...header.querySelectorAll(".nav-links a, .nav-contact")];
-    const chapters = chapterLinks.map((link) => document.querySelector(link.hash));
-    let currentChapter = -2;
-    let framePending = false;
-
-    function updateScrollGuide() {
-        const scrollableHeight = document.documentElement.scrollHeight - innerHeight;
-        progress.value = scrollableHeight > 0 ? scrollY / scrollableHeight * 100 : 0;
-
-        const readingLine = header.getBoundingClientRect().bottom + 44;
-        const atEnd = scrollableHeight > 0 && scrollY >= scrollableHeight - 1;
-        const visibleChapter = atEnd
-            ? chapters.length - 1
-            : chapters.findLastIndex((chapter) => chapter.getBoundingClientRect().top <= readingLine);
-
-        if (visibleChapter !== currentChapter) {
-            chapterLinks[currentChapter]?.removeAttribute("aria-current");
-            chapterLinks[visibleChapter]?.setAttribute("aria-current", "location");
-            sectionLabel.textContent = chapterLinks[visibleChapter]?.textContent.trim() || "Portfolio";
-            currentChapter = visibleChapter;
-        }
-
-        framePending = false;
-    }
-
-    function queueGuideUpdate() {
-        if (!framePending) {
-            framePending = true;
-            requestAnimationFrame(updateScrollGuide);
-        }
-    }
-
-    document.documentElement.classList.add("portfolio-motion");
-    scrollGuide.hidden = false;
-    new ResizeObserver(queueGuideUpdate).observe(document.body);
-    window.addEventListener("scroll", queueGuideUpdate, { passive: true });
-    window.addEventListener("resize", queueGuideUpdate);
-    updateScrollGuide();
-
-    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        const observer = new IntersectionObserver((entries) => {
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("motion-revealed");
-                    observer.unobserve(entry.target);
-                }
+if (portfolioMotion && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("motion-revealed");
+                observer.unobserve(entry.target);
             }
-        }, { threshold: 0.22 });
+        }
+    }, { threshold: 0.22 });
 
-        document.querySelectorAll(".section-head, .case-study, #cases-cards, .proof, .tool-grid, .contact-panel")
-            .forEach((section) => observer.observe(section));
-    }
+    document.querySelectorAll(".section-head, .case-study, #cases-cards, .proof, .tool-grid, .contact-panel")
+        .forEach((section) => observer.observe(section));
 }
 
 const dashboardDialog = document.querySelector(".dashboard-dialog");
@@ -202,7 +158,7 @@ for (const carousel of document.querySelectorAll("[data-card-carousel]")) {
     new ResizeObserver(updateControls).observe(row);
     row.addEventListener("scroll", () => {
         updateControls();
-        if (scrollGuide && canLiftCards.matches) {
+        if (portfolioMotion && canLiftCards.matches) {
             row.classList.add("is-scrolling");
             clearTimeout(scrollTimer);
             scrollTimer = setTimeout(() => { row.classList.remove("is-scrolling"); }, 160);
