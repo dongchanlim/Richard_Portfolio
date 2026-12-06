@@ -67,6 +67,50 @@ for (const topic of heroTopicList.querySelectorAll("[data-hero-topic]")) {
     });
 }
 
+const sectionNav = document.querySelector("[data-section-nav]");
+
+if (sectionNav) {
+    const header = sectionNav.closest("header");
+    const page = document.documentElement;
+    const sections = Array.from(sectionNav.querySelectorAll(".nav-links a, .nav-contact"), (link) => ({
+        link,
+        target: document.getElementById(link.hash.slice(1)),
+    })).filter(({ target }) => target);
+    let activeLink;
+    let updateScheduled = false;
+
+    function updateActiveSection() {
+        updateScheduled = false;
+        const scrollPadding = Number.parseFloat(getComputedStyle(page).scrollPaddingTop) || 0;
+        const readingLine = Math.max(header.getBoundingClientRect().bottom, scrollPadding) + 2;
+        const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 1;
+        // The footer can be too short to reach the reading line.
+        const current = atBottom ? sections.at(-1) : sections.findLast(({ target }) =>
+            target.getBoundingClientRect().top <= readingLine);
+        const nextLink = current?.link;
+
+        if (activeLink !== nextLink) {
+            activeLink?.removeAttribute("aria-current");
+            nextLink?.setAttribute("aria-current", "location");
+            activeLink = nextLink;
+        }
+    }
+
+    function scheduleSectionUpdate() {
+        if (!updateScheduled) {
+            updateScheduled = true;
+            requestAnimationFrame(updateActiveSection);
+        }
+    }
+
+    window.addEventListener("scroll", scheduleSectionUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSectionUpdate);
+    const layoutObserver = new ResizeObserver(scheduleSectionUpdate);
+    layoutObserver.observe(header);
+    layoutObserver.observe(document.body);
+    updateActiveSection();
+}
+
 const portfolioMotion = document.documentElement.classList.contains("portfolio-motion");
 const canLiftCards = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
