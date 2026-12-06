@@ -1,8 +1,43 @@
 const heroAnswer = document.getElementById("hero-answer");
-const heroTopics = document.querySelectorAll("[data-hero-topic]");
+const heroTopicList = document.getElementById("hero-topics");
+const heroTopicPicker = document.querySelector(".hero-topic-picker");
+const heroTopicToggle = heroTopicPicker.querySelector(".hero-topic-toggle");
+const heroTopicLabel = heroTopicPicker.querySelector(".hero-topic-label");
+const defaultTopicLabel = heroTopicLabel.textContent;
 let openTopic = null;
 
-for (const topic of heroTopics) {
+function closeHeroTopicPicker() {
+    heroTopicToggle.setAttribute("aria-expanded", "false");
+}
+
+heroTopicToggle.hidden = false;
+heroTopicToggle.addEventListener("click", () => {
+    const expanded = heroTopicToggle.getAttribute("aria-expanded") === "true";
+    heroTopicPicker.classList.remove("opens-above");
+    heroTopicToggle.setAttribute("aria-expanded", String(!expanded));
+    if (!expanded && heroTopicList.getBoundingClientRect().bottom > window.innerHeight) {
+        heroTopicPicker.classList.add("opens-above");
+    }
+});
+heroTopicPicker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && heroTopicToggle.getAttribute("aria-expanded") === "true" && heroTopicToggle.offsetWidth) {
+        event.preventDefault();
+        heroTopicToggle.focus();
+        closeHeroTopicPicker();
+    }
+});
+heroTopicPicker.addEventListener("focusout", (event) => {
+    if (!heroTopicPicker.contains(event.relatedTarget)) {
+        closeHeroTopicPicker();
+    }
+});
+document.addEventListener("click", (event) => {
+    if (!heroTopicPicker.contains(event.target)) {
+        closeHeroTopicPicker();
+    }
+});
+
+for (const topic of heroTopicList.querySelectorAll("[data-hero-topic]")) {
     const preview = document.getElementById(topic.dataset.heroTopic);
     topic.setAttribute("aria-controls", heroAnswer.id);
     topic.setAttribute("aria-expanded", "false");
@@ -16,15 +51,19 @@ for (const topic of heroTopics) {
         event.preventDefault();
         openTopic?.setAttribute("aria-expanded", "false");
 
-        if (topic === openTopic) {
+        openTopic = topic === openTopic ? null : topic;
+        if (openTopic) {
+            openTopic.setAttribute("aria-expanded", "true");
+            heroAnswer.replaceChildren(preview.content.cloneNode(true));
+        } else {
             heroAnswer.replaceChildren();
-            openTopic = null;
-            return;
         }
 
-        topic.setAttribute("aria-expanded", "true");
-        heroAnswer.replaceChildren(preview.content.cloneNode(true));
-        openTopic = topic;
+        heroTopicLabel.textContent = openTopic?.textContent.trim() || defaultTopicLabel;
+        if (heroTopicToggle.offsetWidth) {
+            heroTopicToggle.focus({ preventScroll: true });
+            closeHeroTopicPicker();
+        }
     });
 }
 

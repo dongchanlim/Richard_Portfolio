@@ -19,18 +19,19 @@ function renderImage(image) {
     return `<img src="${assetPath(image.src)}" alt="${escape(image.alt)}" width="${escape(image.width)}" height="${escape(image.height)}" loading="lazy">`;
 }
 
-function renderCase({ title, tool, description, image, walkthrough }) {
+function renderCase({ title, tool, tags = [], description, image, walkthrough, walkthroughLabel = "Watch walkthrough" }) {
     const poster = assetPath(image.src);
+    const chips = [tool, ...tags].map((label) => `            <p class="chip content-chip">${escape(label)}</p>`).join("\n");
     const videoLink = walkthrough ? `
     <div class="dashboard-actions">
-        <a class="text-link" href="${assetPath(walkthrough)}" data-dashboard="video" data-dashboard-title="${escape(title)} walkthrough" data-dashboard-poster="${poster}">Watch walkthrough <span class="arrow arrow-out" aria-hidden="true"></span></a>
+        <a class="text-link" href="${assetPath(walkthrough)}" data-dashboard="video" data-dashboard-title="${escape(title)} walkthrough" data-dashboard-poster="${poster}">${escape(walkthroughLabel)} <span class="arrow arrow-out" aria-hidden="true"></span></a>
     </div>` : "";
 
     return `<article class="content-card dashboard-card">
     <a class="dashboard-link" href="${poster}" data-dashboard>
         <div class="card-image">${renderImage(image)}</div>
         <div class="card-copy">
-            <p class="chip content-chip">${escape(tool)}</p>
+${chips}
             <h4>${escape(title)} <span class="arrow arrow-out" aria-hidden="true"></span></h4>
             <p>${escape(description)}</p>
         </div>

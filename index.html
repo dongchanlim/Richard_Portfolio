@@ -36,12 +36,18 @@
                     <li class="chip">Business System</li>
                 </ul>
                 <p class="hero-prompt">I designed, built, and optimized <em>10+</em> solutions and products. </p>
-                <nav class="hero-topics" aria-label="Portfolio topics">
-                    <a href="#work" data-hero-topic="hero-case">Study Case <span class="arrow arrow-down" aria-hidden="true"></span></a>
-                    <a href="#section-experience" data-hero-topic="hero-experience">Experience <span class="arrow arrow-down" aria-hidden="true"></span></a>
-                    <a href="#section-skills" data-hero-topic="hero-tools">Tools <span class="arrow arrow-down" aria-hidden="true"></span></a>
-                    <a href="#section-projects" data-hero-topic="hero-course-awards">Course / Awards <span class="arrow arrow-down" aria-hidden="true"></span></a>
-                </nav>
+                <div class="hero-topic-picker">
+                    <button class="hero-topic-toggle" type="button" aria-controls="hero-topics" aria-expanded="false" hidden>
+                        <span class="hero-topic-label">Choose a topic</span>
+                        <span class="arrow arrow-down" aria-hidden="true"></span>
+                    </button>
+                    <nav class="hero-topics" id="hero-topics" aria-label="Portfolio topics">
+                        <a href="#work" data-hero-topic="hero-case">Study Case <span class="arrow arrow-down" aria-hidden="true"></span></a>
+                        <a href="#section-experience" data-hero-topic="hero-experience">Experience <span class="arrow arrow-down" aria-hidden="true"></span></a>
+                        <a href="#section-skills" data-hero-topic="hero-tools">Tools <span class="arrow arrow-down" aria-hidden="true"></span></a>
+                        <a href="#section-projects" data-hero-topic="hero-course-awards">Course / Awards <span class="arrow arrow-down" aria-hidden="true"></span></a>
+                    </nav>
+                </div>
                 <div class="hero-answer" id="hero-answer" aria-live="polite"></div>
 
                 <template id="hero-case">
@@ -123,7 +129,7 @@
                                 </div>
                             </a>
                             <div class="dashboard-actions">
-                                <a class="text-link" href="video/dashboard.mp4" data-dashboard="video" data-dashboard-title="Marketing funnel dashboard walkthrough" data-dashboard-poster="img/dashboard%203.jpg"> How it works <span class="arrow arrow-out" aria-hidden="true"></span></a>
+                                <a class="text-link" href="video/dashboard.mp4" data-dashboard="video" data-dashboard-title="Marketing funnel dashboard walkthrough" data-dashboard-poster="img/dashboard%203.jpg">How it works <span class="arrow arrow-out" aria-hidden="true"></span></a>
                             </div>
                         </article>
                         <article class="content-card dashboard-card">
@@ -164,9 +170,9 @@
                 </header>
                 <dl class="proof content-card" aria-label="Career highlights">
                     <!-- BEGIN highlights -->
-                    <div><dt>5+ years</dt><dd> experience including Hyundai Capital America, Amazon AWS.</dd></div>
-                    <div><dt>300 + students </dt><dd> who Completed Online courses teaching Data Analysis</dd></div>
-                    <div><dt>100K + cost savings </dt><dd> by automation in annual operations with AWS </dd></div>
+                    <div><dt>5+ years</dt><dd>experience including Hyundai Capital America, Amazon AWS.</dd></div>
+                    <div><dt>300 + students</dt><dd>who Completed Online courses teaching Data Analysis</dd></div>
+                    <div><dt>100K + cost savings</dt><dd>by automation in annual operations with AWS</dd></div>
                     <!-- END highlights -->
                 </dl>
                 <ol class="timeline" role="list">
@@ -321,7 +327,7 @@
                                 <div class="card-image"><img src="img/notion.png" alt="Richard’s Notion templates for data, AI, and career planning" width="1150" height="497" loading="lazy"></div>
                                 <div class="card-copy">
                                     <p class="chip content-chip">Notion</p>
-                                    <h4><a class="card-title-link" href="https://www.notion.com/ko/@datarichard">Productive Templates with Data & AI <span class="arrow arrow-out" aria-hidden="true"></span></a></h4>
+                                    <h4><a class="card-title-link" href="https://www.notion.com/ko/@datarichard">Productive Templates with Data &amp; AI <span class="arrow arrow-out" aria-hidden="true"></span></a></h4>
                                     <p>Reusable templates for AI prompts, content tracking, and productivity.</p>
                                 </div>
                             </article>

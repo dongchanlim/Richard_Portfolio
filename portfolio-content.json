@@ -3,6 +3,7 @@
     {
       "title": "Advertising campaigns",
       "tool": "Power BI",
+      "tags": ["Campaign"],
       "description": "Compare spending and engagement across marketing channels.",
       "image": {
         "src": "img/Campaign Dashboard.png",
@@ -14,6 +15,7 @@
     {
       "title": "Marketing funnel dashboard",
       "tool": "Power BI",
+      "tags": ["Marketing"],
       "description": "Follow 1,000 visits through 591 signups and 155 purchases. The largest drop follows signup. Compare conversion and average order value across channels.",
       "image": {
         "src": "img/dashboard 3.jpg",
@@ -21,11 +23,13 @@
         "width": 1973,
         "height": 1098
       },
-      "walkthrough": "video/dashboard.mp4"
+      "walkthrough": "video/dashboard.mp4",
+      "walkthroughLabel": "How it works"
     },
     {
       "title": "AdventureWorks reporting",
       "tool": "Power BI",
+      "tags": ["Finance"],
       "description": "Explore company performance by region and over time.",
       "image": {
         "src": "img/AdventureWorks Dashboard.png",
@@ -47,9 +51,9 @@
     }
   ],
   "highlights": [
-    { "value": "5+ years", "label": "In analytics and business systems" },
-    { "value": "200+", "label": "Construction projects tracked in Domo" },
-    { "value": "10,000+", "label": "Students covered by a predictive model" }
+    { "value": "5+ years", "label": "experience including Hyundai Capital America, Amazon AWS." },
+    { "value": "300 + students", "label": "who Completed Online courses teaching Data Analysis" },
+    { "value": "100K + cost savings", "label": "by automation in annual operations with AWS" }
   ],
   "experience": [
     {
@@ -107,14 +111,14 @@
     }
   ],
   "tools": [
-    { "group": "Business intelligence", "items": ["Power BI", "Tableau", "Domo", "Amazon QuickSight"] },
-    { "group": "Data engineering", "items": ["SQL", "Python", "R", "Apache Spark", "AWS", "Azure"] },
-    { "group": "Machine learning", "items": ["TensorFlow", "AutoML", "scikit-learn", "caret"] },
-    { "group": "Project delivery", "items": ["Jira", "Confluence", "Notion", "Scrum"] }
+    { "group": "Business intelligence", "items": ["Power BI", "Tableau", "Domo", "Amazon QuickSight", "Streamlit"] },
+    { "group": "Data engineering", "items": ["SQL", "Python", "R", "Apache Spark", "AWS", "Azure", "ControlM"] },
+    { "group": "Machine learning / AI", "items": ["TensorFlow", "AutoML", "Scikit-learn", "PyTorch", "Copliot Agent Studio"] },
+    { "group": "Project Management", "items": ["Jira", "Confluence", "Notion", "Scrum/ Agile"] }
   ],
   "courses": [
     {
-      "title": "Templates for data and AI",
+      "title": "Productive Templates with Data & AI",
       "provider": "Notion",
       "url": "https://www.notion.com/ko/@datarichard",
       "description": "Reusable templates for AI prompts, content tracking, and productivity.",
@@ -138,7 +142,7 @@
       }
     },
     {
-      "title": "Business Analytics and AI",
+      "title": "Business Analytics with AI",
       "provider": "FastCampus",
       "url": "https://fastcampus.co.kr/data_online_richard",
       "description": "An online course on applying data analysis and AI to business problems.",
