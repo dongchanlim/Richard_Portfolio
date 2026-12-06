@@ -18,7 +18,7 @@
     --primary-button-line: var(--primary);
     --primary-line: #597085;
     --on-primary: #fff;
-    --on-primary-body: #f8fafc;
+    --on-primary-body: #9F9F9F;
     --on-primary-meta: rgb(255 255 255 / 80%);
     --accent: #a63820;
     --accent-hover: #842713;
@@ -292,7 +292,7 @@ h3, h4, .dialog-bar h2 {
     margin-top: 1.3rem;
     color: var(--body-text);
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .hero-prompt em { color: var(--accent); font-style: normal; }
