@@ -211,6 +211,31 @@ function setLanguage(next) {
     for (const button of document.querySelectorAll("[data-language]")) {
         button.setAttribute("aria-pressed", String(button.dataset.language === language));
     }
+
+    highlightFigures();
+}
+
+// Colors the figures in experience text without adding markup, so translation keys stay whole.
+function highlightFigures() {
+    if (!window.Highlight || !CSS.highlights) {
+        return;
+    }
+
+    // Skips names that contain numbers, such as Form 1098, Fortune 500, B2B and boto3.
+    const figure = /(?<![\w.,])(?<!Form )(?<!Fortune )\$?\d[\d,]*(?:–\d+)?(?:%|\+|-day|-minute| million|만 ?|일간|분|건|명|개| ?달러)*(?![A-Za-z])/g;
+    const ranges = [];
+    for (const element of document.querySelectorAll(".experience-entry div p:not(.role), .experience-details li")) {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            for (const match of node.nodeValue.matchAll(figure)) {
+                const range = new Range();
+                range.setStart(node, match.index);
+                range.setEnd(node, match.index + match[0].trimEnd().length);
+                ranges.push(range);
+            }
+        }
+    }
+    CSS.highlights.set("key-figure", new Highlight(...ranges));
 }
 
 function startLanguageToggle() {
