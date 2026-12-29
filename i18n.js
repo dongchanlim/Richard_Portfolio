@@ -17,7 +17,7 @@ const koreanText = {
     "Business Systems Engineering Manager @ Hyundai Capital America": "Hyundai Capital America 비즈니스 시스템 엔지니어링 매니저",
     "Choose a topic": "주제 선택",
     "Portfolio topics": "포트폴리오 주제",
-    "Study Case": "사례 연구",
+    "Study Case": "프로젝트",
     "I built a sales reporting pipeline that reconciles orders and payments and lets analysts see why orders were excluded.": "주문과 결제 데이터를 대사하고, 분석가가 주문이 제외된 이유를 확인할 수 있는 매출 리포팅 파이프라인을 만들었습니다.",
     "View the AE101 case study": "AE101 사례 연구 보기",
     "Work Experience": "업무 경력",
