@@ -14,7 +14,7 @@ const koreanText = {
     "Business Analytics": "비즈니스 분석",
     "Data Engineering": "데이터 엔지니어링",
     "Business System": "비즈니스 시스템",
-    "Business Systems Engineering Manager @ Hyundai Capital America": "Hyundai Capital America 비즈니스 시스템 엔지니어링 매니저",
+    "Business Systems Engineering Manager @ Hyundai Capital America": "현대 캐피탈 어메리카에서 비즈니스 시스템 엔지니어로 일하고 있습니다.",
     "Choose a topic": "주제 선택",
     "Portfolio topics": "포트폴리오 주제",
     "Study Case": "프로젝트",
