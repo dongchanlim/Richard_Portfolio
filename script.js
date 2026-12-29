@@ -61,6 +61,11 @@ for (const topic of heroTopicList.querySelectorAll("[data-hero-topic]")) {
         }
 
         heroTopicLabel.textContent = openTopic ? originalText(openTopic.firstChild).trim() : defaultTopicLabel;
+        if (openTopic?.dataset.ko) {
+            heroTopicLabel.dataset.ko = openTopic.dataset.ko;
+        } else {
+            delete heroTopicLabel.dataset.ko;
+        }
         translateTree(heroTopicPicker);
         if (heroTopicToggle.offsetWidth) {
             heroTopicToggle.focus({ preventScroll: true });

@@ -6,7 +6,7 @@ Start at `index.html` to browse Case, Experience, Tools, and Course / Awards.
 
 The EN / 한국어 toggle in the header switches the page language and remembers the choice. Add `?lang=ko` or `?lang=en` to a link to open a specific language.
 
-English lives in `index.html` and `portfolio-content.json`. Korean lives in [i18n.js](i18n.js), keyed by the exact English string. When you add or edit English text, update its entry there, or that text stays in English.
+English lives in `index.html` and `portfolio-content.json`. Korean lives in [i18n.js](i18n.js), keyed by the exact English string. When you add or edit English text, update its entry there, or that text stays in English. To word one element differently from the shared entry, give it a `data-ko` attribute.
 
 ## Update portfolio entries
 

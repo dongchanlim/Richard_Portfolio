@@ -172,9 +172,14 @@ function translateTree(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         const english = originalText(node);
-        if (Object.hasOwn(koreanText, english.trim())) {
+        const key = english.trim();
+        // data-ko overrides the shared entry for one element's own text.
+        const override = node.parentElement.dataset.ko;
+        if (key && (override || Object.hasOwn(koreanText, key))) {
             englishText.set(node, english);
-            node.nodeValue = translate(english);
+            node.nodeValue = language === "ko" && override
+                ? english.replace(key, () => override)
+                : translate(english);
         }
     }
 
