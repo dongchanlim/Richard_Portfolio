@@ -23,7 +23,12 @@
     --accent: #a63820;
     --accent-hover: #842713;
     --accent-on-primary: #ffb78b;
-    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --sans: "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+
+    /* Text hierarchy: main, supplement, highlight. */
+    --text-main: var(--heading);
+    --text-supplement: #526075;
+    --text-highlight: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -42,6 +47,7 @@
         --primary-button-line: var(--control-line);
         --accent: #ffb78b;
         --accent-hover: #ffd1ac;
+        --text-supplement: #a3b1c6;
     }
 }
 
@@ -908,3 +914,50 @@ h3, h4, .dialog-bar h2 {
 @media (prefers-reduced-motion: reduce) {
     html, .card-row { scroll-behavior: auto; }
 }
+
+/* Text hierarchy. Main carries the point, supplement explains it, highlight marks what to notice. */
+.brand-surface {
+    --text-main: var(--on-primary);
+    --text-supplement: rgb(255 255 255 / 76%);
+    --text-highlight: var(--accent-on-primary);
+}
+
+.hero-answer:not(:empty) {
+    --text-main: #1e293b;
+    --text-supplement: #526075;
+    --text-highlight: #a63820;
+}
+
+/* Main */
+h2, h3, h4, .dialog-bar h2 { font-weight: 700; }
+h3, h4 { color: var(--text-main); }
+.dashboard-link h4, .card-title-link { color: var(--text-main); }
+.dashboard-link h4 .arrow, .card-title-link .arrow { color: var(--text-highlight); }
+
+/* Supplement */
+.hero-prompt,
+.hero-answer p,
+.section-head > p:last-child,
+.case-notes > p:not(.chip),
+.card-copy > p:not(.chip),
+.media-caption,
+.proof dd,
+.experience-entry .role + p,
+.experience-details ul,
+.contact-panel p:last-child {
+    color: var(--text-supplement);
+    font-weight: 400;
+}
+
+/* Highlight */
+.hero-identity em,
+.proof dt,
+.experience-entry .role,
+#awards-cards .content-chip { color: var(--text-highlight); }
+.experience-entry .role, #awards-cards .content-chip { font-weight: 700; }
+.proof dt { font-weight: 800; }
+::highlight(key-figure) { color: var(--accent); }
+
+/* Hangul reads better with looser lines and less negative tracking than Latin. */
+:lang(ko) body { line-height: 1.7; }
+:lang(ko) :is(h1, h2, h3, h4, .proof dt) { letter-spacing: -0.015em; line-height: 1.35; }
