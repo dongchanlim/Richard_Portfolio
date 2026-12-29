@@ -69,6 +69,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 6.25rem;
+    scroll-padding-bottom: 5rem;
 }
 
 body {
@@ -645,7 +646,16 @@ h3, h4, .dialog-bar h2 {
 .dashboard-link h4 .arrow, .card-title-link .arrow { margin-top: 0.2em; }
 .card-title-link:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .tool-group .chip-list { margin-top: 0.7rem; }
-.section-next { margin-top: 1.55rem; }
+.section-next {
+    position: sticky;
+    z-index: 2;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 1.55rem;
+    box-shadow: 0 0.5rem 1.5rem #060e1c59;
+}
 
 .timeline {
     display: grid;
