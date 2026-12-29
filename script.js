@@ -55,11 +55,13 @@ for (const topic of heroTopicList.querySelectorAll("[data-hero-topic]")) {
         if (openTopic) {
             openTopic.setAttribute("aria-expanded", "true");
             heroAnswer.replaceChildren(preview.content.cloneNode(true));
+            translateTree(heroAnswer);
         } else {
             heroAnswer.replaceChildren();
         }
 
-        heroTopicLabel.textContent = openTopic?.textContent.trim() || defaultTopicLabel;
+        heroTopicLabel.textContent = openTopic ? originalText(openTopic.firstChild).trim() : defaultTopicLabel;
+        translateTree(heroTopicPicker);
         if (heroTopicToggle.offsetWidth) {
             heroTopicToggle.focus({ preventScroll: true });
             closeHeroTopicPicker();
@@ -210,3 +212,5 @@ for (const carousel of document.querySelectorAll("[data-card-carousel]")) {
     }, { passive: true });
     updateControls();
 }
+
+startLanguageToggle();

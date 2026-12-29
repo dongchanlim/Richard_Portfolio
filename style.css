@@ -170,6 +170,37 @@ button { font: inherit; }
 
 .nav-contact span { margin-left: 0.35rem; }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.language-toggle:not([hidden]) {
+    display: flex;
+    padding: 0.15rem;
+    border: 1px solid var(--control-line);
+    border-radius: 0.4rem;
+}
+
+.language-toggle button {
+    padding: 0.22rem 0.55rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--body-text);
+    font: 600 0.8125rem/1.4 var(--sans);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.language-toggle button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+:lang(ko) { word-break: keep-all; }
+
 .grid-surface {
     background-color: #101f31;
     background-image:
@@ -736,6 +767,7 @@ h3, h4, .dialog-bar h2 {
     .card-carousel:has(.carousel-control:not([hidden])) { padding-inline: 1.75rem; }
     .case-study { grid-template-columns: 1fr; }
     .card-row { --visible-cards: 2; }
+    .nav-links { gap: 1rem; }
 }
 
 @media (max-width: 43rem) {
@@ -814,6 +846,11 @@ h3, h4, .dialog-bar h2 {
     .carousel-prev { grid-column: 1; justify-self: end; }
     .carousel-next { grid-column: 2; justify-self: start; }
     .portfolio-section:has(.card-carousel) .section-next { width: 100%; justify-content: space-between; }
+}
+
+/* The header has no room for both; the page and footer keep their contact links. */
+@media (max-width: 30rem) {
+    .site-nav .nav-contact { display: none; }
 }
 
 @media (max-width: 35rem) {

@@ -6,6 +6,7 @@
     <meta name="description" content="Explore Richard Lim’s work in business intelligence, data engineering, and analytics.">
     <title>Richard Lim — Analytics &amp; BI Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body id="top">
@@ -19,7 +20,13 @@
                 <a href="#section-skills">Tools</a>
                 <a href="#section-projects">Course / Awards</a>
             </div>
-            <a class="nav-contact" href="#contact">Get in touch <span class="arrow arrow-forward" aria-hidden="true"></span></a>
+            <div class="nav-actions">
+                <div class="language-toggle" role="group" aria-label="Language / 언어" hidden>
+                    <button type="button" data-language="en" lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+                </div>
+                <a class="nav-contact" href="#contact">Get in touch <span class="arrow arrow-forward" aria-hidden="true"></span></a>
+            </div>
         </nav>
     </header>
 
@@ -28,7 +35,7 @@
             <div class="hero-inner wrap">
                 <div class="hero-identity">
                     <img class="hero-profile" src="img/profile-720.webp" alt="" width="720" height="720" fetchpriority="high">
-                    <h1 id="intro-title">Hi, this is <em>Richard</em>.</h1>
+                    <h1 id="intro-title" data-ko-html="안녕하세요, &lt;em&gt;Richard&lt;/em&gt;입니다.">Hi, this is <em>Richard</em>.</h1>
                 </div>
                 <ul class="hero-roles" role="list" aria-label="Areas of expertise">
                     <li class="chip">Business Analytics</li>
