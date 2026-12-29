@@ -36,7 +36,7 @@ const koreanText = {
     "A Snowflake and Streamlit case study in turning order and payment data into sales figures analysts can reconcile across different systems.": "주문·결제 데이터를 분석가가 여러 시스템 간에 대사할 수 있는 매출 수치로 바꾼 Snowflake·Streamlit 사례 연구입니다.",
     "AE101 sales analytics dashboard walkthrough": "AE101 매출 분석 대시보드 소개 영상",
     "AE101 Sales Dashboard Overview": "AE101 매출 대시보드 개요",
-    "How the pipeline validates sales": "파이프라인의 매출 검증 방식",
+    "How the pipeline validates sales": "Snowflake 내에서 구현하는 매출 데이터 파이프라인 검증",
     "The dashboard shows sales trends, revenue by region and category, and reasons orders were excluded.": "대시보드는 매출 추이, 지역·카테고리별 매출, 주문 제외 사유를 보여줍니다.",
     "View AE101 on GitHub": "GitHub에서 AE101 보기",
 
